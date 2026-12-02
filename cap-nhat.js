@@ -1,6 +1,14 @@
 /* Có gì mới trên web TOEIC — mới nhất ở trên cùng. Thêm mục mới vào ĐẦU danh sách; id là ngày (YYYY-MM-DD), cùng ngày thì thêm hậu tố (2026-10-21b). */
 window.MT_UPDATES = [
   {
+    id: '2026-12-03', date: '03/12/2026',
+    title: 'Hình trong đề nét hơn 📷',
+    items: [
+      "Tranh Part 1 và bảng biểu Part 3, 4 của ETS 2026 (Test 1–10) được cắt lại từ bản gốc, to và nét gấp đôi, nhìn rõ trên điện thoại.",
+      "Một số tranh Part 1 của ETS 2024 cũng nét hơn."
+    ]
+  },
+  {
     id: '2026-11-22', date: '22/11/2026',
     title: 'Bấm vào từ để xem nghĩa',
     items: [
