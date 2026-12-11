@@ -1,6 +1,15 @@
 /* Có gì mới trên web TOEIC — mới nhất ở trên cùng. Thêm mục mới vào ĐẦU danh sách; id là ngày (YYYY-MM-DD), cùng ngày thì thêm hậu tố (2026-10-21b). */
 window.MT_UPDATES = [
   {
+    id: '2026-12-11', date: '11/12/2026',
+    title: 'Tra từ chi tiết hơn với Từ điển Minto',
+    items: [
+      "Bấm vào một từ trong đề: khung tra từ giờ hiện nghĩa theo từng loại từ (danh từ, động từ…), kèm phiên âm riêng khi từ đọc khác nhau (record, increase…).",
+      "Có link \"Xem đủ nghĩa, ví dụ, cấu trúc\" mở Từ điển Minto: hơn 3.200 từ có ví dụ kèm dịch, cấu trúc đi kèm và phát âm Anh – Mỹ.",
+      "Nút hình cuốn sách trên thanh trên cùng mở nhanh từ điển (không hiện khi đang làm bài)."
+    ]
+  },
+  {
     id: '2026-12-03', date: '03/12/2026',
     title: 'Hình trong đề nét hơn 📷',
     items: [
