@@ -1,6 +1,16 @@
 /* Có gì mới trên web TOEIC — mới nhất ở trên cùng. Thêm mục mới vào ĐẦU danh sách; id là ngày (YYYY-MM-DD), cùng ngày thì thêm hậu tố (2026-10-21b). */
 window.MT_UPDATES = [
   {
+    id: '2026-12-15b', date: '15/12/2026',
+    title: 'Thêm 3 đề nghe Hackers TOEIC Listening 🎧',
+    items: [
+      "Mục mới trên trang chủ: Hackers TOEIC Listening gồm Diagnostic Test (50 câu) và Actual Test 1, 2 (mỗi đề 100 câu). Các đề này chỉ có phần Nghe.",
+      "Làm cả đề với audio phát liền như thi thật, hoặc luyện từng Part với audio riêng từng câu, nghe lại thoải mái.",
+      "Câu nào cũng có lời thoại song ngữ Anh – Việt, dịch từng đáp án và giải thích vì sao chọn, vì sao loại.",
+      "Cần đăng nhập Google như các đề sách khác."
+    ]
+  },
+  {
     id: '2026-12-15', date: '15/12/2026',
     title: 'TOEIC 1000: Test 1–6 có thêm Listening 🎧',
     items: [

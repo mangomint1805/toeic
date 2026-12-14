@@ -71,15 +71,15 @@ header p{margin:0;color:var(--dim)}
   var PN={1:'Mô tả tranh',2:'Hỏi – đáp',3:'Hội thoại',4:'Bài nói',5:'Điền câu',6:'Điền đoạn văn',7:'Đọc hiểu'};
   var main=document.getElementById('main'), tabs=document.getElementById('tabs'), F=0;
   function get(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } }
-  function pOf(n){ return n<=6?1:n<=31?2:n<=70?3:n<=100?4:n<=130?5:n<=146?6:7; }
-  function tname(t){ return t>100?'Starter TOEIC · Unit '+(t-100):(t===61||t===62)?'TOEIC A · Exam Master '+(t-58):t>30?'YBM Vol '+Math.floor((t-21)/10)+' · Test '+((t-1)%10+1):t>20?'TOEIC 1000 Listening/Reading · Test '+(t-20):t>10?'ETS 2024 · Test '+(t-10):'ETS 2026 · Test '+t; }
+  function pOf(n,t){ if(t>260&&t<264) return n<=10?1:n<=40?2:n<=70?3:4; return n<=6?1:n<=31?2:n<=70?3:n<=100?4:n<=130?5:n<=146?6:7; }
+  function tname(t){ return (t>260&&t<264)?'Hackers Listening · '+['Diagnostic Test','Actual Test 1','Actual Test 2'][t-261]:t>100?'Starter TOEIC · Unit '+(t-100):(t===61||t===62)?'TOEIC A · Exam Master '+(t-58):t>30?'YBM Vol '+Math.floor((t-21)/10)+' · Test '+((t-1)%10+1):t>20?'TOEIC 1000 Listening/Reading · Test '+(t-20):t>10?'ETS 2024 · Test '+(t-10):'ETS 2026 · Test '+t; }
   var TD=(function(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); })();
   var TH=['CN','T2','T3','T4','T5','T6','T7'];
   function dayLbl(d){ var x=new Date(d+'T00:00:00'), n=Math.round((x-new Date(TD+'T00:00:00'))/864e5); return n===1?'Ngày mai':TH[x.getDay()]+', '+d.slice(8)+'/'+d.slice(5,7)+(n>1?' · còn '+n+' ngày':''); }
   // sổ có lịch ôn (ui.js MERR, khoá mt.errlog): sai → ôn lại sau 1 ngày, đúng → sau 3 ngày, rồi 7 ngày; đúng lần thứ 3 thì rời sổ
   function collect(){
     var L=window.MERR?window.MERR.all():{};
-    return Object.keys(L).map(function(k){ var sp=k.split('.'), x=L[k]; return {t:+sp[0],n:+sp[1],p:x.p||pOf(+sp[1]),s:x.s||0,d:x.d||TD,due:(x.d||TD)<=TD}; }).filter(function(x){ return x.t&&x.n; });
+    return Object.keys(L).map(function(k){ var sp=k.split('.'), x=L[k]; return {t:+sp[0],n:+sp[1],p:x.p||pOf(+sp[1],+sp[0]),s:x.s||0,d:x.d||TD,due:(x.d||TD)<=TD}; }).filter(function(x){ return x.t&&x.n; });
   }
   function link(t,ns,label,cls){ return '<a class="'+(cls||'btn redo')+'" href="test.html?t='+t+'&m=sai&q='+ns.join(',')+'">'+label+'</a>'; }
   function render(){
@@ -111,7 +111,7 @@ header p{margin:0;color:var(--dim)}
       h+='<h2 class="sec">🗓️ Chưa đến hạn ('+W.length+' câu)</h2><div class="grp">'+Object.keys(B).sort().map(function(d){
         var T={}; B[d].forEach(function(x){ (T[x.t]=T[x.t]||[]).push(x); });
         return '<div class="pr"><div class="pl">'+dayLbl(d)+'<small>'+B[d].length+' câu</small></div><div class="ns soon">'+Object.keys(T).map(Number).sort(function(a,b){return a-b;}).map(function(t){
-          return T[t].sort(function(a,b){return a.n-b.n;}).map(function(x){ return '<a href="test.html?t='+t+'&m=sai&q='+x.n+'" title="'+tname(t)+' · lần ôn '+(x.s+1)+'/3">'+(t>100?'ST-'+(t-100):t>30?'Y'+Math.floor((t-21)/10)+'-'+((t-1)%10+1):t>20?'1K-'+(t-20):t>10?'24-'+(t-10):'T'+t)+'·'+x.n+'<small>'+(x.s+1)+'/3</small></a>'; }).join('');
+          return T[t].sort(function(a,b){return a.n-b.n;}).map(function(x){ return '<a href="test.html?t='+t+'&m=sai&q='+x.n+'" title="'+tname(t)+' · lần ôn '+(x.s+1)+'/3">'+((t>260&&t<264)?'HK-'+['D','1','2'][t-261]:t>100?'ST-'+(t-100):t>30?'Y'+Math.floor((t-21)/10)+'-'+((t-1)%10+1):t>20?'1K-'+(t-20):t>10?'24-'+(t-10):'T'+t)+'·'+x.n+'<small>'+(x.s+1)+'/3</small></a>'; }).join('');
         }).join('')+'</div></div>';
       }).join('')+'</div>';
     }

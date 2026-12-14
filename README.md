@@ -1,6 +1,6 @@
 # ETS 2026 · Luyện đề TOEIC
 
-Trang luyện đề TOEIC Listening & Reading tự chấm cho học viên: 10 đề ETS 2026 và 10 đề ETS 2024 (mỗi đề 200 câu), cùng 10 đề TOEIC 1000 Listening/Reading (`t=21`–`30`, đủ 200 câu; audio và hình Listening của Test 1–6 nằm ở repo `toeic-2`).
+Trang luyện đề TOEIC Listening & Reading tự chấm cho học viên: 10 đề ETS 2026 và 10 đề ETS 2024 (mỗi đề 200 câu), cùng 10 đề TOEIC 1000 Listening/Reading (`t=21`–`30`, đủ 200 câu; audio và hình Listening của Test 1–6 nằm ở repo `toeic-2`). Bộ Hackers TOEIC Listening (`t=261`–`263`: Diagnostic 50 câu, Actual Test 1–2 mỗi đề 100 câu, format cũ P1 10 · P2 30 · P3 30 · P4 30) chỉ có Listening (`rc` rỗng → trang tự ẩn Reading), nội dung trong Firestore, audio/hình ở `toeic-2`.
 
 **Link cho học viên:** https://mangomint1805.github.io/toeic/
 

@@ -216,7 +216,7 @@ a{color:var(--brand-ink)}
   <div id="paper"><p style="color:#666">Đang tải nội dung đề…</p></div>
 </div>
 
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script>
 <script src="assets/pdf-links.js?v=1"></script>
 <script>
 (function () {
@@ -225,8 +225,9 @@ a{color:var(--brand-ink)}
   var T = parseInt(Q.get('t'), 10) || 1;
   var XB = window.MT_BASE ? window.MT_BASE(T) : '';
   var SU = T >= 101 && T <= 112 ? T - 100 : 0;
-  if (!SU) T = Math.max(1, Math.min(62, T));
+  if (!SU && !(T > 260 && T < 264)) T = Math.max(1, Math.min(62, T));
   var NAME = SU ? 'Starter TOEIC · Unit ' + SU
+    : (T > 260 && T < 264) ? 'Hackers Listening · ' + ['Diagnostic Test','Actual Test 1','Actual Test 2'][T - 261]
     : (T === 61 || T === 62) ? 'TOEIC A · Exam Master ' + (T - 58)
     : T > 30 ? 'YBM Vol ' + Math.floor((T - 21) / 10) + ' · Test ' + ((T - 1) % 10 + 1)
     : T > 20 ? 'TOEIC 1000 Listening/Reading · Test ' + (T - 20)
@@ -260,7 +261,7 @@ a{color:var(--brand-ink)}
   $('#ttl').firstChild.nodeValue = NAME;
   $('#backBtn').href = 'test.html?t=' + T;
 
-  var D = null, NOLC = false, SCOPE = Q.get('only') === 'sheet' ? 'sheet' : 'full';
+  var D = null, NOLC = false, NORC = false, SCOPE = Q.get('only') === 'sheet' ? 'sheet' : 'full';
   var SEL_PARTS = [1, 2, 3, 4, 5, 6, 7];
 
   // Nạp dữ liệu đề (giữ nguyên cổng đăng nhập Google cho đề gated & Starter)
@@ -310,12 +311,23 @@ a{color:var(--brand-ink)}
     } else {
       setupAudio();
     }
+    // Đề chỉ có Listening (vd. bộ Hackers): ẩn Reading
+    if (!D.rc || (!D.rc.p5.length && !D.rc.p6.length && !D.rc.p7.length)) {
+      NORC = true;
+      D.rc = { p5: [], p6: [], p7: [] };
+      if (SCOPE === 'full' || SCOPE === 'rc') SCOPE = 'lc';
+      SEL_PARTS = [1, 2, 3, 4];
+      $$('#scopeChips .chip').forEach(function (b) {
+        if (b.dataset.sc === 'full' || b.dataset.sc === 'rc') b.hidden = true;
+        b.classList.toggle('on', b.dataset.sc === SCOPE);
+      });
+    }
 
     renderDriveLinks();
 
     // Tạo checkbox từng Part
     var ph = '';
-    for (var p = NOLC ? 5 : 1; p <= 7; p++) {
+    for (var p = NOLC ? 5 : 1; p <= (NORC ? 4 : 7); p++) {
       ph += '<label><input type="checkbox" data-p="' + p + '" checked> Part ' + p + '</label>';
     }
     $('#partsPick').innerHTML = ph;

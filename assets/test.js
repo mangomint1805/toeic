@@ -7,9 +7,10 @@
   var XB = window.MT_BASE ? window.MT_BASE(T) : '';
   // Starter TOEIC: t=101…112 = Unit 1…12, đề lấy từ Firestore (assets/gate.js), không có file data/
   var SU = T >= 101 && T <= 112 ? T - 100 : 0;
-  if (!SU) T = Math.max(1, Math.min(62, T));
-  var NAME = SU ? 'Starter TOEIC · Unit ' + SU : (T === 61 || T === 62) ? 'TOEIC A · Exam Master ' + (T - 58) : T > 30 ? 'YBM Vol '+Math.floor((T-21)/10)+' · Test '+((T-1)%10+1) : T > 20 ? 'TOEIC 1000 Listening/Reading · Test ' + (T - 20) : T > 10 ? 'ETS 2024 · Test ' + (T - 10) : 'ETS 2026 · Test ' + T;
+  if (!SU && !(T > 260 && T < 264)) T = Math.max(1, Math.min(62, T));
+  var NAME = SU ? 'Starter TOEIC · Unit ' + SU : (T > 260 && T < 264) ? 'Hackers Listening · ' + ['Diagnostic Test','Actual Test 1','Actual Test 2'][T - 261] : (T === 61 || T === 62) ? 'TOEIC A · Exam Master ' + (T - 58) : T > 30 ? 'YBM Vol '+Math.floor((T-21)/10)+' · Test '+((T-1)%10+1) : T > 20 ? 'TOEIC 1000 Listening/Reading · Test ' + (T - 20) : T > 10 ? 'ETS 2024 · Test ' + (T - 10) : 'ETS 2026 · Test ' + T;
   var NOLC = false; // đề chưa có audio: chỉ có Reading (Part 5–7)
+  var NORC = false; // đề chỉ có Listening (Part 1–4), vd. bộ Hackers
   var MODE = Q.get('m') || '';
   var L4 = ['A', 'B', 'C', 'D'];
   var PART_INFO = {
@@ -54,6 +55,7 @@
   function index() {
     function addQ(q, p, set) { q.p = p; ITEMS[q.n] = q; SETOF[q.n] = set; ORDER.push(q.n); }
     if (!D.lc) { NOLC = true; D.lc = { p1: [], p2: [], p3: [], p4: [] }; ['full', 'lc', 'p1', 'p2', 'p3', 'p4'].forEach(function (m) { delete MODES[m]; }); }
+    if (!D.rc || (!D.rc.p5.length && !D.rc.p6.length && !D.rc.p7.length)) { NORC = true; D.rc = { p5: [], p6: [], p7: [] }; ['full', 'rc', 'p5', 'p6', 'p7'].forEach(function (m) { delete MODES[m]; }); }
     D.lc.p1.forEach(function (q) { addQ(q, 1, null); });
     D.lc.p2.forEach(function (q) { addQ(q, 2, null); });
     D.lc.p3.forEach(function (s) { s.qs.forEach(function (q) { addQ(q, 3, s); }); });
@@ -141,22 +143,24 @@
   function startScreen() {
     var hist = (get('ets26.hist') || []).filter(function (h) { return h.test === T; });
     var resume = Object.keys(MODES).filter(function (m) { var s = get('ets26.t' + T + '.' + m); return s && !s.done && s.ans && Object.keys(s.ans).length; });
-    var h = '<div class="start"><h2>' + NAME + (SU && D.title ? '<small style="display:block;font-size:16px;font-weight:500">' + esc(D.title) + '</small>' : '') + '</h2><p class="lead">' + (SU ? 'Bài tập trong sách Starter TOEIC: ngữ pháp kiểu Part 5, điền đoạn văn Part 6 và đọc hiểu Part 7 · ' + ORDER.length + ' câu, không giới hạn giờ.' : NOLC ? 'Reading 100 câu (75 phút). Listening của đề này <b>chưa có audio</b> nên tạm chỉ luyện Reading.' : '200 câu · Listening 100 câu (~46 phút) · Reading 100 câu (75 phút).') + ' Chọn cách làm bài:</p>';
+    var h = '<div class="start"><h2>' + NAME + (SU && D.title ? '<small style="display:block;font-size:16px;font-weight:500">' + esc(D.title) + '</small>' : '') + '</h2><p class="lead">' + (SU ? 'Bài tập trong sách Starter TOEIC: ngữ pháp kiểu Part 5, điền đoạn văn Part 6 và đọc hiểu Part 7 · ' + ORDER.length + ' câu, không giới hạn giờ.' : NOLC ? 'Reading 100 câu (75 phút). Listening của đề này <b>chưa có audio</b> nên tạm chỉ luyện Reading.' : NORC ? 'Đề chỉ có phần Listening · ' + ORDER.length + ' câu (Part 1–4).' : '200 câu · Listening 100 câu (~46 phút) · Reading 100 câu (75 phút).') + ' Chọn cách làm bài:</p>';
     if (resume.length) h += '<div class="resume">' + window.MICON('play') + ' Bạn đang làm dở: ' + resume.map(function (m) { var n = Object.keys(get('ets26.t' + T + '.' + m).ans).length; return '<a href="?t=' + T + '&m=' + m + '"><b>' + MODES[m].name + '</b> (' + n + ' câu đã chọn)</a>'; }).join(' · ') + '</div>';
     if (SU) h += '<div class="modes"><button class="mode" data-m="rc"><span class="mico">' + window.MICON('book') + '</span><b>Làm cả unit</b><span>Part 5–7 · ' + ORDER.length + ' câu · nộp xong xem đáp án và giải thích</span></button></div>' +
       '<div class="box"><h3>Luyện từng Part</h3><p class="hint" style="margin:0">Không giới hạn giờ.</p><div class="parts">';
     else if (NOLC) h += '<div class="modes"><button class="mode" data-m="rc"><span class="mico">' + window.MICON('book') + '</span><b>Chỉ Reading</b><span>Part 5–7 · 100 câu · đếm ngược 75 phút</span></button>' +
       '<button class="mode" disabled style="opacity:.55;cursor:not-allowed"><span class="mico">' + window.MICON('headphones') + '</span><b>Listening</b><span>Chưa có audio – thầy sẽ bổ sung sau</span></button></div>' +
       '<div class="box"><h3>Luyện từng Part</h3><p class="hint" style="margin:0">Không giới hạn giờ.</p><div class="parts">';
+    else if (NORC) h += '<div class="modes"><button class="mode" data-m="lc"><span class="mico">' + window.MICON('headphones') + '</span><b>Thi thử Listening</b><span>Part 1–4 · ' + ORDER.length + ' câu · audio phát liền một mạch</span></button></div>' +
+      '<div class="box"><h3>Luyện từng Part</h3><p class="hint" style="margin:0">Không giới hạn giờ. Mỗi câu có nút audio riêng, nghe lại thoải mái.</p><div class="parts">';
     else h += '<div class="modes">' +
       '<button class="mode" data-m="full"><span class="mico">' + window.MICON('target') + '</span><b>Thi thử Full test</b><span>200 câu · 120 phút · audio phát liền như thi thật</span></button>' +
       '<button class="mode" data-m="lc"><span class="mico">' + window.MICON('headphones') + '</span><b>Chỉ Listening</b><span>Part 1–4 · 100 câu · audio phát liền một mạch</span></button>' +
       '<button class="mode" data-m="rc"><span class="mico">' + window.MICON('book') + '</span><b>Chỉ Reading</b><span>Part 5–7 · 100 câu · đếm ngược 75 phút</span></button></div>' +
       '<div class="box"><h3>Luyện từng Part</h3><p class="hint" style="margin:0">Không giới hạn giờ. Part nghe có nút audio riêng từng câu, nghe lại thoải mái.</p><div class="parts">';
-    for (var p = NOLC ? 5 : 1; p <= 7; p++) h += '<button data-m="p' + p + '"><b>' + PART_INFO[p][0] + '</b><span>' + PART_INFO[p][1] + '</span></button>';
+    for (var p = NOLC ? 5 : 1; p <= (NORC ? 4 : 7); p++) h += '<button data-m="p' + p + '"><b>' + PART_INFO[p][0] + '</b><span>' + PART_INFO[p][1] + '</span></button>';
     h += '</div></div>';
     var pdf = (window.MT_PDF || {})[T];
-    h += '<div class="box pdfbox"><h3>🖨️ Tải bản PDF / In ra làm giấy</h3><p class="hint" style="margin:0 0 10px">In đề chuẩn A4 (chọn Full, Listening, Reading hoặc từng Part), kèm Phiếu tô đáp án ' + (SU ? ORDER.length : NOLC ? 100 : 200) + ' câu' + (NOLC ? '' : ' và Audio nghe làm giấy / tải MP3') + '. Làm giấy xong quay lại mở <b>Phiếu trả lời</b> để chấm điểm ngay!</p><div class="pdfrow">';
+    h += '<div class="box pdfbox"><h3>🖨️ Tải bản PDF / In ra làm giấy</h3><p class="hint" style="margin:0 0 10px">In đề chuẩn A4 (chọn Full, Listening, Reading hoặc từng Part), kèm Phiếu tô đáp án ' + (SU || NORC ? ORDER.length : NOLC ? 100 : 200) + ' câu' + (NOLC ? '' : ' và Audio nghe làm giấy / tải MP3') + '. Làm giấy xong quay lại mở <b>Phiếu trả lời</b> để chấm điểm ngay!</p><div class="pdfrow">';
     if (pdf && pdf.full) h += '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(pdf.full) + '">📥 Tải PDF bản gốc (Full)</a>';
     if (pdf && pdf.lc) h += '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(pdf.lc) + '">📥 Listening (PDF)</a>';
     if (pdf && pdf.rc) h += '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(pdf.rc) + '">📥 Reading (PDF)</a>';
@@ -462,7 +466,7 @@
     put('ets26.hist', hist);
     // lịch ôn của Sổ lỗi sai (ui.js): sai → ôn lại sau 1 ngày; đúng câu đến hạn → lần ôn tiếp theo
     try { if (window.MERR) { var rqb = {}, rqp = {}; Object.keys(rq).forEach(function (n) { rqb[n] = rq[n] === 1; rqp[n] = ITEMS[n].p; }); window.MERR.markMany(T, rqb, rqp); } } catch (e) {}
-    try { if (window.MPARTWK) MPARTWK.addR(rq, res.at); } catch (e) {}
+    try { if (window.MPARTWK) MPARTWK.add(Object.keys(rq).map(function (n) { return [(ITEMS[n] && ITEMS[n].p) || 0, rq[n] ? 1 : 0]; }), res.at); } catch (e) {}
     $('#player').hidden = true; $('#timer').textContent = '';
     send(res, name, score);
     if (RM) try { RM.done(res, score); } catch (e) {}
