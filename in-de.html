@@ -216,13 +216,14 @@ a{color:var(--brand-ink)}
   <div id="paper"><p style="color:#666">Đang tải nội dung đề…</p></div>
 </div>
 
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <script src="assets/pdf-links.js?v=1"></script>
 <script>
 (function () {
   'use strict';
   var Q = new URLSearchParams(location.search);
   var T = parseInt(Q.get('t'), 10) || 1;
+  var XB = window.MT_BASE ? window.MT_BASE(T) : '';
   var SU = T >= 101 && T <= 112 ? T - 100 : 0;
   if (!SU) T = Math.max(1, Math.min(62, T));
   var NAME = SU ? 'Starter TOEIC · Unit ' + SU
@@ -384,7 +385,7 @@ a{color:var(--brand-ink)}
       h += '<div class="p-p1-grid">';
       D.lc.p1.forEach(function (q) {
         h += '<div class="p-p1-item"><div class="p-p1-lbl">' + q.n + '.</div>' +
-          '<img src="img/t' + T + '/' + esc(q.img) + '" alt="Question ' + q.n + '">' +
+          '<img src="' + XB + 'img/t' + T + '/' + esc(q.img) + '" alt="Question ' + q.n + '">' +
           '<div class="p-p1-bub">(A) (B) (C) (D)</div></div>';
       });
       return h + '</div>';
@@ -400,7 +401,7 @@ a{color:var(--brand-ink)}
       h += '<div class="p-cols">';
       (p === 3 ? D.lc.p3 : D.lc.p4).forEach(function (s) {
         h += '<div class="p-set"><p class="p-ghead">Questions ' + s.ns[0] + '–' + s.ns[1] + (p === 3 ? ' refer to the following conversation.' : ' refer to the following talk.') + '</p>';
-        if (s.img) h += '<img class="p-graphic" src="img/t' + T + '/' + esc(s.img) + '" alt="Graphic">';
+        if (s.img) h += '<img class="p-graphic" src="' + XB + 'img/t' + T + '/' + esc(s.img) + '" alt="Graphic">';
         s.qs.forEach(function (q) {
           h += '<div class="p-q"><div class="qt">' + q.n + '. ' + esc(q.q) + '</div><ul class="qo">' +
             q.opts.map(function (o, i) { return '<li>(' + L4[i] + ') ' + esc(o) + '</li>'; }).join('') + '</ul></div>';
@@ -588,7 +589,7 @@ a{color:var(--brand-ink)}
     PL.i = idx;
     var item = PL.list[idx];
     if (!item) return;
-    PL.au.src = 'audio/t' + T + '/' + item.a;
+    PL.au.src = XB + 'audio/t' + T + '/' + item.a;
     PL.au.playbackRate = PL.spd;
     PL.au.play().then(function () {
       PL.on = true;
@@ -623,7 +624,7 @@ a{color:var(--brand-ink)}
     try {
       for (var i = 0; i < list.length; i++) {
         st.textContent = '⏳ Đang tải & ghép audio (' + (i + 1) + '/' + list.length + ')…';
-        var res = await fetch('audio/t' + T + '/' + list[i].a);
+        var res = await fetch(XB + 'audio/t' + T + '/' + list[i].a);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         var buf = await res.arrayBuffer();
         chunks.push(stripMp3Tags(buf));

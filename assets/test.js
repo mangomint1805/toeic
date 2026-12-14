@@ -3,8 +3,8 @@
   'use strict';
   var Q = new URLSearchParams(location.search);
   var T = parseInt(Q.get('t'), 10) || 1;
-  // đề 201+ (bộ xanh cam, Economy…) để audio/hình/dữ liệu ở kho phụ toeic-2 cho web chính khỏi vượt 1 GB
-  var XB = T > 200 ? '/toeic-2/' : '';
+  // audio/hình một số đề (21–26, 201+) nằm ở kho phụ toeic-2 cho web chính khỏi vượt 1 GB (config.js: MT_BASE)
+  var XB = window.MT_BASE ? window.MT_BASE(T) : '';
   // Starter TOEIC: t=101…112 = Unit 1…12, đề lấy từ Firestore (assets/gate.js), không có file data/
   var SU = T >= 101 && T <= 112 ? T - 100 : 0;
   if (!SU) T = Math.max(1, Math.min(62, T));
@@ -95,7 +95,7 @@
   var sc = document.createElement('script');
   // Đề cần đăng nhập (config.js: MT_GATED) và Starter TOEIC: nội dung lấy từ Firestore (assets/gate.js), không có file data/
   var GATED = !SU && (window.MT_GATED || []).indexOf(T) >= 0;
-  sc.src = SU || GATED ? 'assets/gate.js?v=1' : XB + 'data/t' + T + '.js';
+  sc.src = SU || GATED ? 'assets/gate.js?v=1' : (T > 200 ? XB : '') + 'data/t' + T + '.js';
   sc.onload = function () {
     if (SU || GATED) {
       $('#main').innerHTML = '<div class="box"><p class="hint" style="margin:0">Đang tải ' + esc(NAME) + '…</p></div>';
