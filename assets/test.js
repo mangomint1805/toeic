@@ -3,6 +3,8 @@
   'use strict';
   var Q = new URLSearchParams(location.search);
   var T = parseInt(Q.get('t'), 10) || 1;
+  // đề 201+ (bộ xanh cam, Economy…) để audio/hình/dữ liệu ở kho phụ toeic-2 cho web chính khỏi vượt 1 GB
+  var XB = T > 200 ? '/toeic-2/' : '';
   // Starter TOEIC: t=101…112 = Unit 1…12, đề lấy từ Firestore (assets/gate.js), không có file data/
   var SU = T >= 101 && T <= 112 ? T - 100 : 0;
   if (!SU) T = Math.max(1, Math.min(62, T));
@@ -93,7 +95,7 @@
   var sc = document.createElement('script');
   // Đề cần đăng nhập (config.js: MT_GATED) và Starter TOEIC: nội dung lấy từ Firestore (assets/gate.js), không có file data/
   var GATED = !SU && (window.MT_GATED || []).indexOf(T) >= 0;
-  sc.src = SU || GATED ? 'assets/gate.js?v=1' : 'data/t' + T + '.js';
+  sc.src = SU || GATED ? 'assets/gate.js?v=1' : XB + 'data/t' + T + '.js';
   sc.onload = function () {
     if (SU || GATED) {
       $('#main').innerHTML = '<div class="box"><p class="hint" style="margin:0">Đang tải ' + esc(NAME) + '…</p></div>';
@@ -264,7 +266,7 @@
     return a === q.ans ? '<span class="mark ok">✓ Đúng</span>' : '<span class="mark bad">✗ Sai · đáp án ' + q.ans + '</span>';
   }
   function qcls(q) { return 'q' + (ST.done && ST.ans[q.n] === q.ans ? ' isok' : ''); }
-  function audioTag(a) { return a ? '<audio class="ia" controls preload="none" src="audio/t' + T + '/' + a + '"></audio>' : ''; }
+  function audioTag(a) { return a ? '<audio class="ia" controls preload="none" src="' + XB + 'audio/t' + T + '/' + a + '"></audio>' : ''; }
   function practiceAudio() { return ST.done || !M.exam; }
   function scriptHTML(sc) {
     return '<div class="script">' + sc.map(function (t) { return '<p>' + (t[0] ? '<span class="sp">' + esc(t[0]) + ':</span>' : '') + esc(t[1]) + (t[2] ? '<span class="v">' + esc(t[2]) + '</span>' : '') + '</p>'; }).join('') + '</div>';
@@ -286,7 +288,7 @@
       if (!shown(q)) return;
       h += '<div class="card ' + qcls(q) + '" id="q' + q.n + '" data-a="' + esc(q.a) + '"><div class="qt"><span class="qn">' + q.n + '.</span>' + mark(q) + '</div>' +
         (practiceAudio() ? '<div style="margin-left:42px">' + audioTag(q.a) + '</div>' : '') +
-        '<img class="photo" src="img/t' + T + '/' + q.img + '" alt="Tranh câu ' + q.n + '" loading="lazy">' + optsHTML(q, 4, ST.done) + xpHTML(q) + '</div>';
+        '<img class="photo" src="' + XB + 'img/t' + T + '/' + q.img + '" alt="Tranh câu ' + q.n + '" loading="lazy">' + optsHTML(q, 4, ST.done) + xpHTML(q) + '</div>';
     });
     if (p === 2) {
       h += '<div class="card">';
@@ -301,7 +303,7 @@
       if (!setShown(s)) return;
       var allok = ST.done && s.qs.filter(shown).every(function (q) { return ST.ans[q.n] === q.ans; });
       h += '<div class="card' + (allok ? ' allok' : '') + '" id="s' + s.ns[0] + '" data-a="' + esc(s.a) + '"><p class="ghead">Questions ' + s.ns[0] + '–' + s.ns[1] + (p === 3 ? ' refer to the following conversation.' : ' refer to the following talk.') + '</p>' +
-        (practiceAudio() ? audioTag(s.a) : '') + (s.img ? '<img class="graphic" src="img/t' + T + '/' + s.img + '" alt="Hình minh hoạ (graphic)">' : '');
+        (practiceAudio() ? audioTag(s.a) : '') + (s.img ? '<img class="graphic" src="' + XB + 'img/t' + T + '/' + s.img + '" alt="Hình minh hoạ (graphic)">' : '');
       s.qs.forEach(function (q) { if (!shown(q)) return; h += '<div class="' + qcls(q) + '" id="q' + q.n + '"><div class="qt"><span class="qn">' + q.n + '.</span><span class="qtext">' + esc(q.q) + mark(q) + '</span></div>' + optsHTML(q, 4, true) + xpHTML(q) + '</div>'; });
       if (ST.done && s.script && s.script.length) h += '<details class="more g"><summary>📜 Lời thoại + dịch</summary><div class="in">' + scriptHTML(s.script) + '</div></details>';
       h += '</div>';
@@ -405,7 +407,7 @@
   function playCur(t) {
     var it = PL.list[PL.i]; if (!it) return;
     PL.started = true;
-    var src = 'audio/t' + T + '/' + it.a;
+    var src = XB + 'audio/t' + T + '/' + it.a;
     if (PL.au.getAttribute('src') !== src) PL.au.setAttribute('src', src);
     try { if (t) PL.au.currentTime = t; } catch (e) {}
     $('#plNow').textContent = '🔊 ' + it.label;
