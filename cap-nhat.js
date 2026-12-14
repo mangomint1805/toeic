@@ -1,6 +1,15 @@
 /* Có gì mới trên web TOEIC — mới nhất ở trên cùng. Thêm mục mới vào ĐẦU danh sách; id là ngày (YYYY-MM-DD), cùng ngày thì thêm hậu tố (2026-10-21b). */
 window.MT_UPDATES = [
   {
+    id: '2026-12-15', date: '15/12/2026',
+    title: 'TOEIC 1000: Test 1–6 có thêm Listening 🎧',
+    items: [
+      "Test 1–6 của bộ TOEIC 1000 Listening/Reading giờ đủ 200 câu: có thêm Part 1–4 với audio từng câu, tranh và bảng biểu.",
+      "Mỗi câu nghe đều có lời thoại song ngữ Anh – Việt, dịch từng đáp án và giải thích vì sao chọn, vì sao loại.",
+      "Vẫn cần đăng nhập Google như các đề TOEIC 1000 khác."
+    ]
+  },
+  {
     id: '2026-12-11', date: '11/12/2026',
     title: 'Tra từ chi tiết hơn với Từ điển Minto',
     items: [
