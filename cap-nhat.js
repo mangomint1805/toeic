@@ -1,6 +1,16 @@
 /* Có gì mới trên web TOEIC — mới nhất ở trên cùng. Thêm mục mới vào ĐẦU danh sách; id là ngày (YYYY-MM-DD), cùng ngày thì thêm hậu tố (2026-10-21b). */
 window.MT_UPDATES = [
   {
+    id: '2026-12-22d', date: '22/12/2026',
+    title: 'Luyện bẫy có thêm 62 câu 🪤',
+    items: [
+      "Trang Luyện bẫy giờ có 139 câu, thêm nhiều câu cho từ nối Part 6, câu hỏi NOT và từ đồng nghĩa Part 7, chủ ngữ giả, đại từ.",
+      "Thêm 6 đoạn nghe Part 3–4 và 15 câu nghe Part 1–2.",
+      "Hai bẫy mới: Sai thời gian (Part 2) và Hiểu theo nghĩa đen (Part 3–4, câu hỏi What does the man mean...?).",
+      "Cuối trang có mục Đọc thêm về bẫy Part 1, Part 2 và từ vựng Part 1."
+    ]
+  },
+  {
     id: '2026-12-22c', date: '22/12/2026',
     title: 'Trang mới: Luyện bẫy Part 1–7 🪤',
     items: [

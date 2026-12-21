@@ -28,6 +28,11 @@
     h += '</div><h2>Sổ tay ' + Object.keys(T).length + ' loại bẫy</h2><p>Bấm vào từng bẫy để xem cách nhận ra, cách né và luyện riêng bẫy đó.</p>' + Object.keys(T).map(function (t) {
       var n = 0; each(U, function (q) { if (has(q, t)) n++; });
       return '<details class="trap"><summary><b>' + esc(T[t][0]) + '</b><small>Part ' + T[t][1].join(', ') + '</small></summary><div><p><b>Nhận ra:</b> ' + esc(T[t][2]) + '</p><p><b>Cách né:</b> ' + esc(T[t][3]) + '</p><a class="btn alt" href="#bay-' + t + '">Luyện bẫy này (' + n + ' câu)</a></div></details>'; }).join('');
+    h += '<h2>Đọc thêm</h2><p>Bài viết trên trang Ms Hoa TOEIC, bấm vào sẽ mở tab mới.</p><div class="pts">' + [
+      ['Bẫy trong Part 1', '6 kiểu bẫy kèm ví dụ', 'meo-tranh-bay-de-thi-toeic-listening-part-1-37763.html'],
+      ['Bẫy trong Part 2', '8 kiểu bẫy kèm ví dụ', 'meo-tranh-bay-de-thi-toeic-listening-part-2-37771.html'],
+      ['Từ vựng Part 1', 'Danh từ, động từ hay gặp trong tranh', 'tu-vung-toeic-part-1-38660.html']
+    ].map(function (x) { return '<a class="pt" href="https://www.anhngumshoa.com/tin-tuc/' + x[2] + '" target="_blank" rel="noopener"><b>' + x[0] + ' ↗</b><span>' + x[1] + '</span></a>'; }).join('') + '</div>';
     app.innerHTML = h; window.scrollTo(0, 0);
   }
 
@@ -39,6 +44,7 @@
     else if (kind === 'sai') { title = 'Làm lại câu sai'; us = U.filter(function (u) { return u.qs.some(function (q, k) { var v = m[u.id + '.' + k]; return v && v !== 'ok'; }); }).slice(0, MAX); }
     else if (/^p[1-7]$/.test(kind)) { title = 'Part ' + kind[1] + ' · ' + PN[kind[1]]; us = pick(U.filter(function (u) { return u.p === +kind[1]; })).slice(0, MAX); }
     else { var t = kind.slice(4); title = 'Bẫy: ' + T[t][0]; us = pick(U.filter(function (u) { return u.qs.some(function (q) { return has(q, t); }); })).slice(0, MAX); }
+    if (kind !== 'tron') { var c = 0; us = us.filter(function (u) { if (c >= MAX) return false; c += u.qs.length; return true; }); }   // mỗi lượt khoảng 10 câu
     if (!us.length) { location.hash = ''; return; }
     document.title = title + ' · Luyện bẫy TOEIC';
     var i = 0, right = 0, total = nq(us), fell = {}, noDone = 0;
