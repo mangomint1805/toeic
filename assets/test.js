@@ -232,7 +232,7 @@
     CUR = p; ST.cur = p; if (!ST.done) save();
     window.ETS_LOOKUP = !!(ST.done || (!M.exam && !RM)); window.LOOKUP_SRC = NAME;
     $$('#ptabs button').forEach(function (b) { b.setAttribute('aria-selected', String(+b.dataset.p === p)); });
-    var h = (ST.done ? '' : '') + '<div id="resTop"></div><div class="pt-head"><h2>' + PART_INFO[p][0] + '</h2><span>' + PART_INFO[p][1] + ' · ' + nsOf([p]).length + ' câu</span>' + (p <= 4 && practiceAudio() ? speedHTML() : '') + (window.ETS_LOOKUP ? '<span class="lkhint">💡 Bấm vào từ tiếng Anh bất kỳ để tra nghĩa</span>' : '') + ((!M.exam || ST.done) && TIPS[p] ? '<a class="ptip" href="nen.html#' + TIPS[p] + '" target="_blank" rel="noopener">📗 Mẹo làm Part ' + p + '</a>' : '') + '</div>';
+    var h = (ST.done ? '' : '') + '<div id="resTop"></div><div class="pt-head"><h2>' + PART_INFO[p][0] + '</h2><span>' + PART_INFO[p][1] + ' · ' + nsOf([p]).length + ' câu</span>' + (p <= 4 && practiceAudio() ? speedHTML() : '') + (window.ETS_LOOKUP ? '<span class="lkhint">💡 Bấm vào từ tiếng Anh bất kỳ để tra nghĩa</span>' : '') + ((!M.exam || ST.done) && TIPS[p] ? '<a class="ptip" href="nen.html#' + TIPS[p] + '" target="_blank" rel="noopener">📗 Mẹo làm Part ' + p + '</a><a class="ptip" href="bay.html#p' + p + '" target="_blank" rel="noopener">🪤 Luyện bẫy Part ' + p + '</a>' : '') + '</div>';
     if (!ST.done) h += '<p class="dir">' + DIRS[p] + '</p>';
     h += '<div id="partBody" class="' + (ST.done ? 'done' + (ST.hideOk ? ' hide-ok' : '') : '') + '">' + partHTML(p) + '</div>';
     var i = M.parts.indexOf(p);

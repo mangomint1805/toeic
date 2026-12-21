@@ -103,6 +103,7 @@ html[data-theme=dark] .ex,html[data-theme=dark] .exp{background:var(--panel2)!im
 .ch-n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}.chang.full .ch-n{background:var(--ok)}.ch-n svg{width:18px;height:18px}
 .ch-on{display:inline-flex;gap:6px;align-items:center;margin-top:8px;font-size:14px;font-weight:600;color:var(--brand-ink,var(--brand));text-decoration:none;background:var(--panel2);border-radius:999px;padding:8px 14px}.ch-on svg{width:16px;height:16px}
 .saibar{display:flex;gap:12px;align-items:center;margin:14px 0 4px;padding:12px 16px;border-radius:14px;border:1px solid #f0c4c4;background:#fff4f4;color:var(--ink);text-decoration:none;font-size:20px}.saibar b{display:block;font-size:15px}.saibar small{display:block;font-size:13px;color:var(--dim)}.saibar .go{margin-left:auto;font-size:14px;font-weight:700;color:#b42f2f;flex:none}
+.saibar.baybar{border-color:#ecd3a6;background:#fff7e8}.saibar.baybar .go{color:var(--brand-ink)}html[data-theme=dark] .saibar.baybar{background:#2a2216!important;border-color:#5a4422!important}
 .q .from{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--dim)}
 html[data-theme=dark] .saibar{background:#3a1b1b!important;border-color:#6b2f2f!important}
 @media (max-width:620px){.boxes{grid-template-columns:1fr}.sec,.quiz{padding:4px 15px 12px}.progress{flex-wrap:wrap}.progress .btn{width:100%;justify-content:center}}
@@ -123,6 +124,8 @@ html[data-theme=dark] .saibar{background:#3a1b1b!important;border-color:#6b2f2f!
   function setSai(key,wrong){ var m=sai(); if(wrong) m[key]=Date.now(); else delete m[key]; try{ localStorage.setItem(KS,JSON.stringify(m)); }catch(e){} }
   function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   var LV=['','Cơ bản','Trung bình','Nâng cao'], groups=[]; L.forEach(function(l){ if(groups.indexOf(l.group)<0) groups.push(l.group); });
+  // Bài ra nhiều trong đề, xếp theo thứ tự nên học trước khi ít thời gian
+  var HOT=['tu-loai-vi-tri','thi-hien-tai','thi-qua-khu-tuong-lai','dai-tu','tinh-tu-trang-tu','lien-tu-gioi-tu-de-nham','gioi-tu-thoi-gian-noi-chon','cau-bi-dong'];
   var app=document.getElementById('app'), filter='';
   try{ filter=sessionStorage.getItem('nen.f')||''; }catch(e){}
   function lv(n){ var s='<span class="lv" title="'+LV[n]+'">'; for(var i=1;i<=3;i++) s+='<i class="'+(i<=n?'on':'')+'"></i>'; return s+' '+LV[n]+'</span>'; }
@@ -138,9 +141,11 @@ html[data-theme=dark] .saibar{background:#3a1b1b!important;border-color:#6b2f2f!
       '<div class="progress"><span class="pring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="var(--panel2)" stroke-width="6"/><circle cx="32" cy="32" r="28" fill="none" stroke="var(--brand)" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+(C*done/L.length).toFixed(1)+' '+C.toFixed(1)+'"/></svg><b>'+done+'/'+L.length+'</b></span>'+
       '<span class="pinfo"><b>'+(done===L.length?'Bạn đã học hết các bài, giỏi lắm!':done?'Đã học '+done+' bài, tiếp tục nhé':'Chưa học bài nào, bắt đầu từ bài 1 nhé')+'</b><span>'+(nx>=0?'Bài tiếp theo: '+esc(L[nx].title):'Có thể làm lại bài tập bất kỳ lúc nào để ôn.')+'</span></span>'+
       (nx>=0?'<a class="btn" href="#'+L[nx].id+'">'+I('play')+(done?'Học tiếp':'Bắt đầu học')+'</a>':'')+'</div>'+
-      '<div class="chips" role="group" aria-label="Lọc theo nhóm"><button type="button" data-g="" aria-pressed="'+(!filter)+'">Tất cả</button>'+groups.map(function(g){ return '<button type="button" data-g="'+esc(g)+'" aria-pressed="'+(filter===g)+'">'+esc(g)+'</button>'; }).join('')+'</div></div>';
+      '<div class="chips" role="group" aria-label="Lọc theo nhóm"><button type="button" data-g="" aria-pressed="'+(!filter)+'">Tất cả</button><button type="button" data-g="*" aria-pressed="'+(filter==='*')+'">⭐ Ra nhiều trong đề</button>'+groups.map(function(g){ return '<button type="button" data-g="'+esc(g)+'" aria-pressed="'+(filter===g)+'">'+esc(g)+'</button>'; }).join('')+'</div></div>';
     var ns=Object.keys(sai()).filter(function(k){ var x=k.split('.'); return L.some(function(l){ return l.id===x[0]&&l.quiz[+x[1]]; }); }).length;
     if(ns&&(!filter||filter==='Ngữ pháp')) h+='<a class="saibar" href="#sai">📕 <span><b>'+ns+' câu bạn từng làm sai</b><small>Làm lại tới khi đúng thì câu đó rời danh sách</small></span><span class="go">Ôn ngay →</span></a>';
+    if(!filter||filter==='Nghe'||filter==='Đọc') h+='<a class="saibar baybar" href="bay.html">🪤 <span><b>Luyện bẫy Part 1–7</b><small>Chọn sai là biết mình sập bẫy gì và cách né</small></span><span class="go">Vào luyện →</span></a>';
+    if(filter==='*') h+='<h2 class="grp">Ra nhiều trong đề<small>'+HOT.length+' bài</small></h2><p class="grpd">Ít thời gian thì học mấy bài ngữ pháp này trước, theo thứ tự từ trên xuống.</p><ul class="list">'+HOT.map(function(id){ for(var i=0;i<L.length;i++) if(L[i].id===id) return item([L[i],i]); return ''; }).join('')+'</ul>';
     groups.forEach(function(g){
       if(filter&&filter!==g) return;
       if(g==='Ngữ pháp'){

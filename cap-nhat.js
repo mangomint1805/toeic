@@ -1,6 +1,16 @@
 /* Có gì mới trên web TOEIC — mới nhất ở trên cùng. Thêm mục mới vào ĐẦU danh sách; id là ngày (YYYY-MM-DD), cùng ngày thì thêm hậu tố (2026-10-21b). */
 window.MT_UPDATES = [
   {
+    id: '2026-12-22c', date: '22/12/2026',
+    title: 'Trang mới: Luyện bẫy Part 1–7 🪤',
+    items: [
+      "77 câu luyện các kiểu gài bẫy hay gặp trong đề: âm nghe gần giống, lặp lại từ, người nói đổi ý, chủ ngữ giả… Chọn sai là web chỉ ra bạn sập bẫy gì và cách né.",
+      "Part 1–4 có giọng đọc Anh và Mỹ, có nút nghe chậm. Câu nào cũng dịch và giải thích từng đáp án bằng tiếng Việt.",
+      "Trang Luyện bẫy cho biết bạn hay sập bẫy nào nhất để luyện riêng bẫy đó, và có nút làm lại câu sai.",
+      "Kiến thức nền có thêm mục ⭐ Ra nhiều trong đề: ít thời gian thì học mấy bài này trước."
+    ]
+  },
+  {
     id: '2026-12-22b', date: '22/12/2026',
     title: 'Đọc Part 7 trên điện thoại dễ hơn',
     items: [
