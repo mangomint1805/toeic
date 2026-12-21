@@ -96,7 +96,7 @@ audio.ia{width:100%;max-width:520px;height:36px;margin:0 0 10px;display:block}
 .split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
 .ptext{position:sticky;top:150px;max-height:calc(100vh - 170px);overflow:auto;padding-right:14px;border-right:1px solid var(--line)}
 @media (max-width:900px){.split{grid-template-columns:1fr}.ptext{position:static;max-height:none;border-right:0;padding-right:0;border-bottom:1px solid var(--line);padding-bottom:12px}}
-.psg{font-family:Georgia,'Times New Roman',serif;font-size:16.5px;line-height:1.6;background:#fffdf8;border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:0 0 12px}
+.psg{font-family:Georgia,'Times New Roman',serif;font-size:16.5px;line-height:1.6;background:#fffdf8;border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:0 0 12px;overflow-x:auto;overflow-wrap:break-word}
 .psg h3{font-size:19px;margin:4px 0 8px;text-align:center}
 .psg h4{font-size:16.5px;margin:10px 0 4px}
 .psg p{margin:7px 0}

@@ -1,6 +1,14 @@
 /* Có gì mới trên web TOEIC — mới nhất ở trên cùng. Thêm mục mới vào ĐẦU danh sách; id là ngày (YYYY-MM-DD), cùng ngày thì thêm hậu tố (2026-10-21b). */
 window.MT_UPDATES = [
   {
+    id: '2026-12-22b', date: '22/12/2026',
+    title: 'Đọc Part 7 trên điện thoại dễ hơn',
+    items: [
+      "Bài đọc có bảng rộng hoặc đường link dài không còn tràn ra khỏi khung: link tự xuống dòng, bảng thì vuốt ngang ngay trong khung để xem hết.",
+      "Sổ lỗi sai: nút \"Ôn câu ngữ pháp làm sai\" chỉ hiện khi bạn thật sự có câu cần ôn."
+    ]
+  },
+  {
     id: '2026-12-22', date: '22/12/2026',
     title: 'Phụ đề chạy theo lời nói, shadowing và lộ trình ngữ pháp 🎧',
     items: [
