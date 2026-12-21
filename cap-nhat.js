@@ -1,6 +1,16 @@
 /* Có gì mới trên web TOEIC — mới nhất ở trên cùng. Thêm mục mới vào ĐẦU danh sách; id là ngày (YYYY-MM-DD), cùng ngày thì thêm hậu tố (2026-10-21b). */
 window.MT_UPDATES = [
   {
+    id: '2026-12-22e', date: '22/12/2026',
+    title: 'Trang mới: Luyện Part 5 📝',
+    items: [
+      "100 câu Part 5 chia theo dạng: từ loại, thì và dạng động từ, giới từ và liên từ, đại từ, từ vựng. Chọn mức Pre (cơ bản) hoặc A (trung bình).",
+      "Mỗi lượt 10 câu. Câu nào cũng có các bước giải bằng tiếng Việt, kèm nghĩa của từng đáp án.",
+      "Câu làm sai được giữ lại để làm lại. Trang cho biết bạn đúng bao nhiêu ở từng dạng.",
+      "Vào từ trang chủ, trang Kiến thức nền, hoặc nút 📝 khi luyện Part 5 trong đề."
+    ]
+  },
+  {
     id: '2026-12-22d', date: '22/12/2026',
     title: 'Luyện bẫy có thêm 62 câu 🪤',
     items: [
