@@ -97,6 +97,14 @@ html[data-theme=dark] .note{background:#163a2d;border-color:#245c47;color:#a9e2c
 html[data-theme=dark] :is(.opts button,.quiz,.sec,.lesson,.progress,.chips button:not([aria-pressed=true])){background:var(--card)!important}
 html[data-theme=dark] .opts button.right{background:var(--ok-soft)!important}html[data-theme=dark] .opts button.wrong{background:var(--bad-soft)!important}
 html[data-theme=dark] .ex,html[data-theme=dark] .exp{background:var(--panel2)!important}
+.grpd{margin:-4px 0 12px;color:var(--dim);font-size:14px}
+.road{list-style:none;margin:0;padding:0}.chang{position:relative;margin:0 0 14px;padding:14px 16px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.chang.full{border-color:#9fd3b3}.ch-h{display:flex;gap:12px;align-items:center;margin-bottom:6px}.ch-h b{display:block;font-size:16px}.ch-h small{display:block;color:var(--dim);font-size:13px}
+.ch-n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}.chang.full .ch-n{background:var(--ok)}.ch-n svg{width:18px;height:18px}
+.ch-on{display:inline-flex;gap:6px;align-items:center;margin-top:8px;font-size:14px;font-weight:600;color:var(--brand-ink,var(--brand));text-decoration:none;background:var(--panel2);border-radius:999px;padding:8px 14px}.ch-on svg{width:16px;height:16px}
+.saibar{display:flex;gap:12px;align-items:center;margin:14px 0 4px;padding:12px 16px;border-radius:14px;border:1px solid #f0c4c4;background:#fff4f4;color:var(--ink);text-decoration:none;font-size:20px}.saibar b{display:block;font-size:15px}.saibar small{display:block;font-size:13px;color:var(--dim)}.saibar .go{margin-left:auto;font-size:14px;font-weight:700;color:#b42f2f;flex:none}
+.q .from{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--dim)}
+html[data-theme=dark] .saibar{background:#3a1b1b!important;border-color:#6b2f2f!important}
 @media (max-width:620px){.boxes{grid-template-columns:1fr}.sec,.quiz{padding:4px 15px 12px}.progress{flex-wrap:wrap}.progress .btn{width:100%;justify-content:center}}
 </style>
 </head>
@@ -109,12 +117,20 @@ html[data-theme=dark] .ex,html[data-theme=dark] .exp{background:var(--panel2)!im
   var SITE='toeic', K='mt.nen.'+SITE, L=window.NEN||[], I=window.MICON||function(){return '';};
   function get(){ try{ return JSON.parse(localStorage.getItem(K))||{}; }catch(e){ return {}; } }
   function put(v){ try{ localStorage.setItem(K,JSON.stringify(v)); }catch(e){} }
+  var KS='mt.nen.sai.'+SITE, CHN=['','Xương sống của câu','Danh từ và những từ đi cùng','Động từ: thì, dạng, chủ động – bị động','Nối ý: giới từ và liên từ','Câu dài hơn: mệnh đề quan hệ, câu điều kiện'],
+      CHD=['','Câu cần những thành phần nào, từ loại đứng ở đâu','Danh từ, mạo từ, đại từ, tính từ – trạng từ, so sánh','Chọn đúng thì, đúng dạng động từ, chủ động hay bị động','Giới từ thời gian, nơi chốn; liên từ hay nhầm với giới từ','Nối hai mệnh đề bằng who / which / that, câu If'];
+  function sai(){ try{ return JSON.parse(localStorage.getItem(KS))||{}; }catch(e){ return {}; } }
+  function setSai(key,wrong){ var m=sai(); if(wrong) m[key]=Date.now(); else delete m[key]; try{ localStorage.setItem(KS,JSON.stringify(m)); }catch(e){} }
   function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   var LV=['','Cơ bản','Trung bình','Nâng cao'], groups=[]; L.forEach(function(l){ if(groups.indexOf(l.group)<0) groups.push(l.group); });
   var app=document.getElementById('app'), filter='';
   try{ filter=sessionStorage.getItem('nen.f')||''; }catch(e){}
   function lv(n){ var s='<span class="lv" title="'+LV[n]+'">'; for(var i=1;i<=3;i++) s+='<i class="'+(i<=n?'on':'')+'"></i>'; return s+' '+LV[n]+'</span>'; }
   function nextIdx(p){ for(var i=0;i<L.length;i++) if(!p[L[i].id]) return i; return -1; }
+  function item(x){
+    var p=get(), nx=nextIdx(p), l=x[0], i=x[1], r=p[l.id];
+    return '<li><a class="lesson'+(r?' done':'')+(i===nx?' next':'')+'" href="#'+l.id+'"><span class="no">'+(r?I('check'):i+1)+'</span><span><b>'+esc(l.title)+'</b><span class="meta">'+lv(l.level)+'<span>'+I('clock')+' '+l.mins+' phút</span>'+(r?'<span class="tag">'+(r.n?'Đúng '+r.s+'/'+r.n:'Đã đọc')+'</span>':i===nx?'<span class="tag nx">Học tiếp</span>':'')+'</span></span></a></li>';
+  }
   function list(){
     var p=get(), done=L.filter(function(l){return p[l.id];}).length, nx=nextIdx(p), C=2*Math.PI*28;
     document.title='Kiến thức nền · Minto English TOEIC';
@@ -123,14 +139,23 @@ html[data-theme=dark] .ex,html[data-theme=dark] .exp{background:var(--panel2)!im
       '<span class="pinfo"><b>'+(done===L.length?'Bạn đã học hết các bài, giỏi lắm!':done?'Đã học '+done+' bài, tiếp tục nhé':'Chưa học bài nào, bắt đầu từ bài 1 nhé')+'</b><span>'+(nx>=0?'Bài tiếp theo: '+esc(L[nx].title):'Có thể làm lại bài tập bất kỳ lúc nào để ôn.')+'</span></span>'+
       (nx>=0?'<a class="btn" href="#'+L[nx].id+'">'+I('play')+(done?'Học tiếp':'Bắt đầu học')+'</a>':'')+'</div>'+
       '<div class="chips" role="group" aria-label="Lọc theo nhóm"><button type="button" data-g="" aria-pressed="'+(!filter)+'">Tất cả</button>'+groups.map(function(g){ return '<button type="button" data-g="'+esc(g)+'" aria-pressed="'+(filter===g)+'">'+esc(g)+'</button>'; }).join('')+'</div></div>';
+    var ns=Object.keys(sai()).filter(function(k){ var x=k.split('.'); return L.some(function(l){ return l.id===x[0]&&l.quiz[+x[1]]; }); }).length;
+    if(ns&&(!filter||filter==='Ngữ pháp')) h+='<a class="saibar" href="#sai">📕 <span><b>'+ns+' câu bạn từng làm sai</b><small>Làm lại tới khi đúng thì câu đó rời danh sách</small></span><span class="go">Ôn ngay →</span></a>';
     groups.forEach(function(g){
       if(filter&&filter!==g) return;
+      if(g==='Ngữ pháp'){
+        var all=L.map(function(l,i){ return [l,i]; }).filter(function(x){ return x[0].group===g; }), ad=all.filter(function(x){ return p[x[0].id]; }).length;
+        h+='<h2 class="grp">Lộ trình ngữ pháp · 5 chặng<small>'+ad+'/'+all.length+' bài</small></h2><p class="grpd">Học theo thứ tự từ chặng 1. Mỗi bài có giảng ngắn và bài tập đúng dạng Part 5–6; xong một chặng thì làm bài ôn tập chặng.</p><ol class="road">';
+        for(var c=1;c<=5;c++){
+          var ls=all.filter(function(x){ return x[0].ch===c; }), cd=ls.filter(function(x){ return p[x[0].id]; }).length, full=cd===ls.length;
+          h+='<li class="chang'+(full?' full':'')+'"><div class="ch-h"><span class="ch-n">'+(full?I('check'):c)+'</span><span><b>Chặng '+c+' · '+esc(CHN[c])+'</b><small>'+esc(CHD[c])+' · '+cd+'/'+ls.length+' bài</small></span></div><ul class="list">'+ls.map(item).join('')+'</ul>'+
+            '<a class="ch-on" href="#on-'+c+'">'+I('target')+' Ôn tập chặng '+c+' (trộn câu các bài)</a></li>';
+        }
+        h+='</ol>'; return;
+      }
       var ls=L.map(function(l,i){ return [l,i]; }).filter(function(x){ return x[0].group===g; });
       var gd=ls.filter(function(x){ return p[x[0].id]; }).length;
-      h+='<h2 class="grp">'+esc(g)+'<small>'+gd+'/'+ls.length+' bài</small></h2><ul class="list">'+ls.map(function(x){
-        var l=x[0], i=x[1], r=p[l.id];
-        return '<li><a class="lesson'+(r?' done':'')+(i===nx?' next':'')+'" href="#'+l.id+'"><span class="no">'+(r?I('check'):i+1)+'</span><span><b>'+esc(l.title)+'</b><span class="meta">'+lv(l.level)+'<span>'+I('clock')+' '+l.mins+' phút</span>'+(r?'<span class="tag">Đúng '+r.s+'/'+r.n+'</span>':i===nx?'<span class="tag nx">Học tiếp</span>':'')+'</span></span></a></li>';
-      }).join('')+'</ul>';
+      h+='<h2 class="grp">'+esc(g)+'<small>'+gd+'/'+ls.length+' bài</small></h2><ul class="list">'+ls.map(item).join('')+'</ul>';
     });
     app.innerHTML=h;
     [].forEach.call(app.querySelectorAll('.chips button'),function(b){ b.onclick=function(){ filter=b.getAttribute('data-g'); try{ sessionStorage.setItem('nen.f',filter); }catch(e){} list(); }; });
@@ -139,20 +164,22 @@ html[data-theme=dark] .ex,html[data-theme=dark] .exp{background:var(--panel2)!im
   function lesson(i){
     var l=L[i], p=get(), r=p[l.id], ans={};
     document.title=l.title+' · Kiến thức nền';
-    var h='<a class="mback" href="#">'+I('arrow').replace('<svg','<svg style="transform:rotate(180deg)"')+' Tất cả bài học</a><article class="art"><p class="kicker">'+esc(l.group)+' · Bài '+(i+1)+'/'+L.length+'</p><h1>'+esc(l.title)+'</h1><div class="meta">'+lv(l.level)+'<span>'+I('clock')+' '+l.mins+' phút</span>'+(r?'<span class="tag">Đã học · đúng '+r.s+'/'+r.n+'</span>':'')+'</div>'+
+    var h='<a class="mback" href="#">'+I('arrow').replace('<svg','<svg style="transform:rotate(180deg)"')+' Tất cả bài học</a><article class="art"><p class="kicker">'+esc(l.group)+(l.ch?' · Chặng '+l.ch+': '+esc(CHN[l.ch]):' · Bài '+(i+1)+'/'+L.length)+'</p><h1>'+esc(l.title)+'</h1><div class="meta">'+lv(l.level)+'<span>'+I('clock')+' '+l.mins+' phút</span>'+(r?'<span class="tag">Đã học · đúng '+r.s+'/'+r.n+'</span>':'')+'</div>'+
       '<div class="why">'+I('target')+'<p><b>Vì sao cần học?</b> '+esc(l.why)+'</p></div>';
     (l.sections||[]).forEach(function(s){ h+='<section class="sec"><h2>'+esc(s.h)+'</h2>'+s.html+'</section>'; });
     var tp=l.tips||[], ms=l.mistakes||[];
     if(tp.length||ms.length) h+='<div class="boxes">'+(tp.length?'<div class="box tip"><h3>'+I('check')+'Mẹo nhớ nhanh</h3><ul>'+tp.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></div>':'')+(ms.length?'<div class="box mis"><h3>'+I('help')+'Lỗi hay gặp</h3><ul>'+ms.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></div>':'')+'</div>';
-    h+='<section class="quiz" id="quiz"><h2>Luyện tập nhanh</h2><p>'+l.quiz.length+' câu. Chọn đáp án là biết đúng sai và xem giải thích ngay.</p>'+l.quiz.map(function(q,k){
+    if(!l.quiz.length) h+='<section class="quiz" id="quiz"><h2>Đọc xong rồi?</h2><p>Bài này không có bài tập. Đánh dấu đã đọc để lộ trình chuyển sang bài tiếp theo.</p><div id="sc"><button type="button" class="btn" id="readok">'+I('check')+' Đánh dấu đã đọc</button></div></section>';
+    else h+='<section class="quiz" id="quiz"><h2>Luyện tập nhanh</h2><p>'+l.quiz.length+' câu. Chọn đáp án là biết đúng sai và xem giải thích ngay.</p>'+l.quiz.map(function(q,k){
       return '<div class="q" data-k="'+k+'"><p class="qt"><span>'+(k+1)+'.</span>'+esc(q.q).replace(/_{3,}/g,'<b>_____</b>')+'</p><div class="opts">'+q.opts.map(function(o,j){ return '<button type="button" data-j="'+j+'"><i>'+'ABCD'[j]+'</i><span>'+esc(o)+'</span></button>'; }).join('')+'</div></div>';
     }).join('')+'<div id="sc"></div></section>';
     h+='<div class="navl">'+(i>0?'<a class="btn alt" href="#'+L[i-1].id+'">← Bài trước</a>':'<span></span>')+(i<L.length-1?'<a class="btn" href="#'+L[i+1].id+'">Bài tiếp theo →</a>':'<a class="btn" href="#">Về danh sách</a>')+'</div></article>';
     app.innerHTML=h; window.scrollTo(0,0);
+    var ro=document.getElementById('readok'); if(ro) ro.onclick=function(){ var pp=get(); pp[l.id]={s:0,n:0,t:Date.now(),last:0}; put(pp); ro.outerHTML='<b style="color:var(--ok)">Đã lưu. </b>'+(i<L.length-1?'<a class="btn" href="#'+L[i+1].id+'">Bài tiếp theo →</a>':''); };
     [].forEach.call(app.querySelectorAll('.q'),function(qd){
       var k=+qd.getAttribute('data-k'), q=l.quiz[k];
       [].forEach.call(qd.querySelectorAll('.opts button'),function(b){ b.onclick=function(){
-        var j=+b.getAttribute('data-j'); ans[k]=j===q.a; if(window.MCOMBO) MCOMBO(ans[k],b);
+        var j=+b.getAttribute('data-j'); ans[k]=j===q.a; if(window.MCOMBO) MCOMBO(ans[k],b); setSai(l.id+'.'+k,!ans[k]);
         [].forEach.call(qd.querySelectorAll('.opts button'),function(x){ x.disabled=true; var jj=+x.getAttribute('data-j'); if(jj===q.a) x.classList.add('right'); else if(jj===j) x.classList.add('wrong'); });
         var e=document.createElement('div'); e.className='exp'; e.innerHTML='<b style="color:'+(ans[k]?'var(--ok)':'var(--bad)')+'">'+(ans[k]?'Chính xác!':'Chưa đúng.')+'</b>'+esc(q.ex); qd.appendChild(e);
         if(Object.keys(ans).length===l.quiz.length) finish();
@@ -167,7 +194,34 @@ html[data-theme=dark] .ex,html[data-theme=dark] .exp{background:var(--panel2)!im
       if(s===n&&window.MCONFETTI) MCONFETTI();
     }
   }
-  function route(){ var id=decodeURIComponent(location.hash.slice(1)), i=-1; L.forEach(function(l,k){ if(l.id===id) i=k; }); if(i>=0) lesson(i); else list(); }
+  // Bài ôn: trộn câu của một chặng (#on-N) hoặc các câu từng làm sai (#sai)
+  function drill(kind){
+    var items=[], title, sub;
+    if(kind==='sai'){ var m=sai(); L.forEach(function(l){ l.quiz.forEach(function(q,k){ if(m[l.id+'.'+k]) items.push({l:l,k:k}); }); }); title='Ôn câu từng làm sai'; sub='Câu đúng sẽ rời danh sách, câu sai vẫn ở lại để lần sau ôn tiếp.'; }
+    else { var c=+kind; L.forEach(function(l){ if(l.ch===c) l.quiz.forEach(function(q,k){ items.push({l:l,k:k}); }); }); title='Ôn tập chặng '+c+' · '+CHN[c]; sub='12 câu trộn ngẫu nhiên từ các bài trong chặng. Mỗi lần làm là một bộ câu khác.';
+      for(var a=items.length-1;a>0;a--){ var b=Math.floor(Math.random()*(a+1)), t=items[a]; items[a]=items[b]; items[b]=t; } items=items.slice(0,12); }
+    document.title=title+' · Kiến thức nền';
+    var h='<a class="mback" href="#">'+I('arrow').replace('<svg','<svg style="transform:rotate(180deg)"')+' Tất cả bài học</a><article class="art"><p class="kicker">Ngữ pháp · Bài ôn</p><h1>'+esc(title)+'</h1>';
+    if(!items.length){ app.innerHTML=h+'<div class="why"><p><b>Không còn câu nào để ôn 🎉</b> Làm thêm bài học hoặc bài ôn chặng nhé.</p></div><a class="btn" href="#">Về danh sách</a></article>'; window.scrollTo(0,0); return; }
+    h+='<section class="quiz" id="quiz"><p>'+esc(sub)+'</p>'+items.map(function(it,n){ var q=it.l.quiz[it.k];
+      return '<div class="q" data-n="'+n+'"><p class="qt"><span>'+(n+1)+'.</span>'+esc(q.q).replace(/_{3,}/g,'<b>_____</b>')+'</p><div class="opts">'+q.opts.map(function(o,j){ return '<button type="button" data-j="'+j+'"><i>'+'ABCD'[j]+'</i><span>'+esc(o)+'</span></button>'; }).join('')+'</div><a class="from" href="#'+it.l.id+'">Bài: '+esc(it.l.title)+'</a></div>'; }).join('')+'<div id="sc"></div></section>';
+    h+='<div class="navl"><a class="btn alt" href="#">← Danh sách bài</a>'+(kind==='sai'?'':'<button type="button" class="btn" id="redo">Bộ câu khác ↻</button>')+'</div></article>';
+    app.innerHTML=h; window.scrollTo(0,0);
+    var ans={}, rd=document.getElementById('redo'); if(rd) rd.onclick=function(){ drill(kind); };
+    [].forEach.call(app.querySelectorAll('.q'),function(qd){
+      var n=+qd.getAttribute('data-n'), it=items[n], q=it.l.quiz[it.k];
+      [].forEach.call(qd.querySelectorAll('.opts button'),function(b){ b.onclick=function(){
+        var j=+b.getAttribute('data-j'); ans[n]=j===q.a; if(window.MCOMBO) MCOMBO(ans[n],b); setSai(it.l.id+'.'+it.k,!ans[n]);
+        [].forEach.call(qd.querySelectorAll('.opts button'),function(x){ x.disabled=true; var jj=+x.getAttribute('data-j'); if(jj===q.a) x.classList.add('right'); else if(jj===j) x.classList.add('wrong'); });
+        var e=document.createElement('div'); e.className='exp'; e.innerHTML='<b style="color:'+(ans[n]?'var(--ok)':'var(--bad)')+'">'+(ans[n]?'Chính xác!':'Chưa đúng.')+'</b>'+esc(q.ex); qd.insertBefore(e,qd.querySelector('.from'));
+        if(Object.keys(ans).length===items.length){ var s=0; for(var z in ans) if(ans[z]) s++;
+          document.getElementById('sc').innerHTML='<div class="score">'+(window.MMINT?MMINT(s===items.length?'love':s>=items.length*0.7?'cheer':'think'):'')+'<b>'+s+'/'+items.length+'</b><span>'+(s===items.length?'Đúng hết, chắc tay rồi!':'Câu sai đã vào danh sách ôn. Bấm tên bài dưới câu để xem lại lý thuyết.')+'</span></div>';
+          if(s===items.length&&window.MCONFETTI) MCONFETTI(); }
+      }; });
+    });
+  }
+  function route(){ var id=decodeURIComponent(location.hash.slice(1)), i=-1;
+    if(id==='sai') return drill('sai'); if(/^on-[1-5]$/.test(id)) return drill(id.slice(3)); L.forEach(function(l,k){ if(l.id===id) i=k; }); if(i>=0) lesson(i); else list(); }
   addEventListener('hashchange',route); route();
 })();
 </script>

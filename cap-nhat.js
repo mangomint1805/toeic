@@ -1,6 +1,17 @@
 /* Có gì mới trên web TOEIC — mới nhất ở trên cùng. Thêm mục mới vào ĐẦU danh sách; id là ngày (YYYY-MM-DD), cùng ngày thì thêm hậu tố (2026-10-21b). */
 window.MT_UPDATES = [
   {
+    id: '2026-12-22', date: '22/12/2026',
+    title: 'Phụ đề chạy theo lời nói, shadowing và lộ trình ngữ pháp 🎧',
+    items: [
+      "Part 3–4: mở 📜 Lời thoại rồi bấm “Nghe kèm phụ đề”, câu đang đọc sẽ sáng lên. Bấm ▶ đầu câu để nghe lại riêng câu đó, bật 🔁 để lặp một câu, chỉnh tốc độ chậm hơn khi cần.",
+      "Shadowing: bấm 🎙 cạnh một câu, nghe câu gốc rồi nói lại. Máy thu giọng của bạn để nghe so với giọng gốc. Bài nói Part 4 được chia theo từng câu ngắn cho dễ nhại.",
+      "Kiến thức nền có Lộ trình ngữ pháp 5 chặng, thêm 2 bài mới (Danh từ, mạo từ, từ chỉ lượng; Tính từ và trạng từ) và bài Lộ trình tự học từ mất gốc đến 550+.",
+      "Mỗi chặng có bài ôn trộn câu ngẫu nhiên. Câu ngữ pháp làm sai được giữ lại để ôn tới khi đúng (có nút trong Sổ lỗi sai).",
+      "Khi luyện từng Part có nút 📗 Mẹo làm Part đó. Trang chủ có Câu hỏi hôm nay (1 câu Part 5 đổi mỗi ngày) và mục Câu hỏi thường gặp."
+    ]
+  },
+  {
     id: '2026-12-15b', date: '15/12/2026',
     title: 'Thêm 3 đề nghe Hackers TOEIC Listening 🎧',
     items: [

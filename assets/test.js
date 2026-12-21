@@ -227,11 +227,12 @@
     var all = nsOf(M.parts), dd = all.filter(function (n) { return ST.ans[n]; }).length;
     $('#cnt').textContent = '(' + dd + '/' + all.length + ')';
   }
+  var TIPS = { 1: 'part-1-ta-tranh', 2: 'part-2-hoi-dap', 3: 'part-3-4-hoi-thoai-bai-noi', 4: 'part-3-4-hoi-thoai-bai-noi', 5: 'part-5-6-cach-lam-nhanh', 6: 'part-5-6-cach-lam-nhanh', 7: 'part-7-doc-hieu' };
   function show(p) {
     CUR = p; ST.cur = p; if (!ST.done) save();
     window.ETS_LOOKUP = !!(ST.done || (!M.exam && !RM)); window.LOOKUP_SRC = NAME;
     $$('#ptabs button').forEach(function (b) { b.setAttribute('aria-selected', String(+b.dataset.p === p)); });
-    var h = (ST.done ? '' : '') + '<div id="resTop"></div><div class="pt-head"><h2>' + PART_INFO[p][0] + '</h2><span>' + PART_INFO[p][1] + ' · ' + nsOf([p]).length + ' câu</span>' + (p <= 4 && practiceAudio() ? speedHTML() : '') + (window.ETS_LOOKUP ? '<span class="lkhint">💡 Bấm vào từ tiếng Anh bất kỳ để tra nghĩa</span>' : '') + '</div>';
+    var h = (ST.done ? '' : '') + '<div id="resTop"></div><div class="pt-head"><h2>' + PART_INFO[p][0] + '</h2><span>' + PART_INFO[p][1] + ' · ' + nsOf([p]).length + ' câu</span>' + (p <= 4 && practiceAudio() ? speedHTML() : '') + (window.ETS_LOOKUP ? '<span class="lkhint">💡 Bấm vào từ tiếng Anh bất kỳ để tra nghĩa</span>' : '') + ((!M.exam || ST.done) && TIPS[p] ? '<a class="ptip" href="nen.html#' + TIPS[p] + '" target="_blank" rel="noopener">📗 Mẹo làm Part ' + p + '</a>' : '') + '</div>';
     if (!ST.done) h += '<p class="dir">' + DIRS[p] + '</p>';
     h += '<div id="partBody" class="' + (ST.done ? 'done' + (ST.hideOk ? ' hide-ok' : '') : '') + '">' + partHTML(p) + '</div>';
     var i = M.parts.indexOf(p);
@@ -309,7 +310,7 @@
       h += '<div class="card' + (allok ? ' allok' : '') + '" id="s' + s.ns[0] + '" data-a="' + esc(s.a) + '"><p class="ghead">Questions ' + s.ns[0] + '–' + s.ns[1] + (p === 3 ? ' refer to the following conversation.' : ' refer to the following talk.') + '</p>' +
         (practiceAudio() ? audioTag(s.a) : '') + (s.img ? '<img class="graphic" src="' + XB + 'img/t' + T + '/' + s.img + '" alt="Hình minh hoạ (graphic)">' : '');
       s.qs.forEach(function (q) { if (!shown(q)) return; h += '<div class="' + qcls(q) + '" id="q' + q.n + '"><div class="qt"><span class="qn">' + q.n + '.</span><span class="qtext">' + esc(q.q) + mark(q) + '</span></div>' + optsHTML(q, 4, true) + xpHTML(q) + '</div>'; });
-      if (ST.done && s.script && s.script.length) h += '<details class="more g"><summary>📜 Lời thoại + dịch</summary><div class="in">' + scriptHTML(s.script) + '</div></details>';
+      if (ST.done && s.script && s.script.length) h += '<details class="more g"' + (s.a ? ' data-sub="' + XB + 'audio/t' + T + '/' + esc(s.a) + '"' : '') + '><summary>📜 Lời thoại + dịch</summary><div class="in">' + scriptHTML(s.script) + '</div></details>';
       h += '</div>';
     });
     if (p === 5) {

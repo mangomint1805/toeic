@@ -63,6 +63,8 @@ header p{margin:0;color:var(--dim)}
     <p>Mọi câu bạn làm sai trong đề luyện, đề thi thử, đề mini và Đào vàng tự vào đây, rồi được hẹn ngày ôn lại: sau 1 ngày, 3 ngày, 7 ngày. Đúng đủ 3 lần thì câu đó rời sổ. Đăng nhập Google để sổ đi theo bạn trên mọi máy.</p>
   </header>
   <div class="sum" id="sum"></div>
+  <a class="btn" id="nenSai" hidden href="nen.html#sai" style="text-decoration:none;display:inline-block;margin:6px 0 4px">📗 Ôn câu ngữ pháp làm sai (Kiến thức nền)</a>
+  <script>try{var n=Object.keys(JSON.parse(localStorage.getItem('mt.nen.sai.toeic'))||{}).length;if(n){var e=document.getElementById('nenSai');e.hidden=false;e.textContent='📗 Ôn '+n+' câu ngữ pháp làm sai (Kiến thức nền)';}}catch(e){}</script>
   <div class="tabs" id="tabs"></div>
   <div id="main"></div>
 </div>

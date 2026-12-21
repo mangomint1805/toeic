@@ -227,3 +227,5 @@ details.more.g{margin-left:0}
 .bar .timer{order:7}
 .bar #sheetBtn{order:8;margin-left:auto}
 }
+
+.ptip{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--brand-ink,#6b4410);background:var(--panel2,#f6efe3);border-radius:999px;padding:6px 12px;text-decoration:none;min-height:32px}
