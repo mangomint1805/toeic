@@ -1,6 +1,15 @@
 /* Có gì mới trên web TOEIC — mới nhất ở trên cùng. Thêm mục mới vào ĐẦU danh sách; id là ngày (YYYY-MM-DD), cùng ngày thì thêm hậu tố (2026-10-21b). */
 window.MT_UPDATES = [
   {
+    id: '2026-12-23', date: '23/12/2026',
+    title: 'Thêm 10 đề ETS 2023 🆕',
+    items: [
+      "10 đề thi thử ETS 2023, format mới, mỗi đề đủ 200 câu (Listening 100, Reading 100). Có lời thoại, dịch và giải thích tiếng Việt từng câu.",
+      "Đăng nhập Google để làm. Trên trang chủ bấm nút ETS 2023 trong nhóm Format mới.",
+      "Test 9: ảnh Part 1 câu 3–6 hơi mờ do sách gốc thiếu trang, nghe kỹ lời mô tả nhé."
+    ]
+  },
+  {
     id: '2026-12-22g', date: '22/12/2026',
     title: 'Trang chủ gọn hơn: chọn bộ đề bằng nút 🗂️',
     items: [
