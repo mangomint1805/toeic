@@ -216,8 +216,9 @@ a{color:var(--brand-ink)}
   <div id="paper"><p style="color:#666">Đang tải nội dung đề…</p></div>
 </div>
 
-<script src="config.js?v=5"></script>
+<script src="config.js?v=6"></script>
 <script src="assets/pdf-links.js?v=1"></script>
+<script src="assets/mx.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -225,8 +226,8 @@ a{color:var(--brand-ink)}
   var T = parseInt(Q.get('t'), 10) || 1;
   var XB = window.MT_BASE ? window.MT_BASE(T) : '';
   var SU = T >= 101 && T <= 112 ? T - 100 : 0;
-  if (!SU && !(T > 260 && T < 264)) T = Math.max(1, Math.min(62, T));
-  var NAME = SU ? 'Starter TOEIC · Unit ' + SU
+  if (!SU && !(T > 260 && T < 264) && !(window.MT_INFO && window.MT_INFO[T])) T = Math.max(1, Math.min(62, T));
+  var NAME = (!SU && window.MT_INFO && window.MT_INFO[T]) ? window.MT_INFO[T][0] : SU ? 'Starter TOEIC · Unit ' + SU
     : (T > 260 && T < 264) ? 'Hackers Listening · ' + ['Diagnostic Test','Actual Test 1','Actual Test 2'][T - 261]
     : (T === 61 || T === 62) ? 'TOEIC A · Exam Master ' + (T - 58)
     : T > 30 ? 'YBM Vol ' + Math.floor((T - 21) / 10) + ' · Test ' + ((T - 1) % 10 + 1)
@@ -267,7 +268,7 @@ a{color:var(--brand-ink)}
   // Nạp dữ liệu đề (giữ nguyên cổng đăng nhập Google cho đề gated & Starter)
   var GATED = !SU && (window.MT_GATED || []).indexOf(T) >= 0;
   var sc = document.createElement('script');
-  sc.src = SU || GATED ? 'assets/gate.js?v=1' : 'data/t' + T + '.js';
+  sc.src = SU || GATED ? 'assets/gate.js?v=1' : (T > 200 ? XB : '') + 'data/t' + T + '.js';
   sc.onload = function () {
     if (SU || GATED) {
       (SU ? window.MGATE.loadStarter(SU) : window.MGATE.loadDe(T)).then(init, function (e) {
@@ -298,6 +299,7 @@ a{color:var(--brand-ink)}
   }
 
   function init(d) {
+    if (d && d.mk && window.MX) window.MX.init(d.mk);
     D = d;
     if (!D.lc || (!D.lc.p1.length && !D.lc.p2.length && !D.lc.p3.length && !D.lc.p4.length)) {
       NOLC = true;
@@ -397,7 +399,7 @@ a{color:var(--brand-ink)}
       h += '<div class="p-p1-grid">';
       D.lc.p1.forEach(function (q) {
         h += '<div class="p-p1-item"><div class="p-p1-lbl">' + q.n + '.</div>' +
-          '<img src="' + XB + 'img/t' + T + '/' + esc(q.img) + '" alt="Question ' + q.n + '">' +
+          '<img' + (window.MX && window.MX.on ? ' data-x="' : ' src="') + XB + 'img/t' + T + '/' + esc(q.img) + '" alt="Question ' + q.n + '">' +
           '<div class="p-p1-bub">(A) (B) (C) (D)</div></div>';
       });
       return h + '</div>';
@@ -413,7 +415,7 @@ a{color:var(--brand-ink)}
       h += '<div class="p-cols">';
       (p === 3 ? D.lc.p3 : D.lc.p4).forEach(function (s) {
         h += '<div class="p-set"><p class="p-ghead">Questions ' + s.ns[0] + '–' + s.ns[1] + (p === 3 ? ' refer to the following conversation.' : ' refer to the following talk.') + '</p>';
-        if (s.img) h += '<img class="p-graphic" src="' + XB + 'img/t' + T + '/' + esc(s.img) + '" alt="Graphic">';
+        if (s.img) h += '<img class="p-graphic"' + (window.MX && window.MX.on ? ' data-x="' : ' src="') + XB + 'img/t' + T + '/' + esc(s.img) + '" alt="Graphic">';
         s.qs.forEach(function (q) {
           h += '<div class="p-q"><div class="qt">' + q.n + '. ' + esc(q.q) + '</div><ul class="qo">' +
             q.opts.map(function (o, i) { return '<li>(' + L4[i] + ') ' + esc(o) + '</li>'; }).join('') + '</ul></div>';
@@ -601,7 +603,9 @@ a{color:var(--brand-ink)}
     PL.i = idx;
     var item = PL.list[idx];
     if (!item) return;
-    PL.au.src = XB + 'audio/t' + T + '/' + item.a;
+    var u0 = XB + 'audio/t' + T + '/' + item.a;
+    if (window.MX && window.MX.on && !window.MX.get(u0)) { window.MX.url(u0).then(function () { playAt(idx); }); return; }
+    PL.au.src = window.MX && window.MX.on ? window.MX.get(u0) : u0;
     PL.au.playbackRate = PL.spd;
     PL.au.play().then(function () {
       PL.on = true;
@@ -636,7 +640,8 @@ a{color:var(--brand-ink)}
     try {
       for (var i = 0; i < list.length; i++) {
         st.textContent = '⏳ Đang tải & ghép audio (' + (i + 1) + '/' + list.length + ')…';
-        var res = await fetch(XB + 'audio/t' + T + '/' + list[i].a);
+        var u1 = XB + 'audio/t' + T + '/' + list[i].a;
+        var res = await fetch(window.MX && window.MX.on ? await window.MX.url(u1) : u1);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         var buf = await res.arrayBuffer();
         chunks.push(stripMp3Tags(buf));

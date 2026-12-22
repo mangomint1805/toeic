@@ -7,8 +7,8 @@
   var XB = window.MT_BASE ? window.MT_BASE(T) : '';
   // Starter TOEIC: t=101…112 = Unit 1…12, đề lấy từ Firestore (assets/gate.js), không có file data/
   var SU = T >= 101 && T <= 112 ? T - 100 : 0;
-  if (!SU && !(T > 260 && T < 264)) T = Math.max(1, Math.min(62, T));
-  var NAME = SU ? 'Starter TOEIC · Unit ' + SU : (T > 260 && T < 264) ? 'Hackers Listening · ' + ['Diagnostic Test','Actual Test 1','Actual Test 2'][T - 261] : (T === 61 || T === 62) ? 'TOEIC A · Exam Master ' + (T - 58) : T > 30 ? 'YBM Vol '+Math.floor((T-21)/10)+' · Test '+((T-1)%10+1) : T > 20 ? 'TOEIC 1000 Listening/Reading · Test ' + (T - 20) : T > 10 ? 'ETS 2024 · Test ' + (T - 10) : 'ETS 2026 · Test ' + T;
+  if (!SU && !(T > 260 && T < 264) && !(window.MT_INFO && window.MT_INFO[T])) T = Math.max(1, Math.min(62, T));
+  var NAME = (!SU && window.MT_NAME && window.MT_NAME(T)) || (SU ? 'Starter TOEIC · Unit ' + SU : (T > 260 && T < 264) ? 'Hackers Listening · ' + ['Diagnostic Test','Actual Test 1','Actual Test 2'][T - 261] : (T === 61 || T === 62) ? 'TOEIC A · Exam Master ' + (T - 58) : T > 30 ? 'YBM Vol '+Math.floor((T-21)/10)+' · Test '+((T-1)%10+1) : T > 20 ? 'TOEIC 1000 Listening/Reading · Test ' + (T - 20) : T > 10 ? 'ETS 2024 · Test ' + (T - 10) : 'ETS 2026 · Test ' + T);
   var NOLC = false; // đề chưa có audio: chỉ có Reading (Part 5–7)
   var NORC = false; // đề chỉ có Listening (Part 1–4), vd. bộ Hackers
   var MODE = Q.get('m') || '';
@@ -102,12 +102,12 @@
     if (SU || GATED) {
       $('#main').innerHTML = '<div class="box"><p class="hint" style="margin:0">Đang tải ' + esc(NAME) + '…</p></div>';
       return (SU ? window.MGATE.loadStarter(SU) : window.MGATE.loadDe(T)).then(function (d) {
-        D = d; index();
+        D = d; if (D.mk && window.MX) window.MX.init(D.mk); index();
         if (SU) MODES.rc = { name: 'Cả unit', parts: [5, 6, 7], mins: 0, exam: false };
         if (MODE === 'sai') setupSai(); if (ROOM != null && !SU) return roomBoot(); route();
       }, function (e) { window.MGATE.fail(e, $('#main'), NAME, SU ? './#starter' : './'); });
     }
-    D = window.ETSDATA && window.ETSDATA[T]; if (!D) return fail(); index(); if (MODE === 'sai') setupSai(); if (ROOM != null) return roomBoot(); route(); };
+    D = window.ETSDATA && window.ETSDATA[T]; if (!D) return fail(); if (D.mk && window.MX) window.MX.init(D.mk); index(); if (MODE === 'sai') setupSai(); if (ROOM != null) return roomBoot(); route(); };
   sc.onerror = fail;
   document.head.appendChild(sc);
   function fail() { $('#main').innerHTML = '<div class="box"><h3>Test ' + T + ' chưa có trên web.</h3><p><a href="./">← Về trang chủ</a></p></div>'; }
@@ -143,11 +143,11 @@
   function startScreen() {
     var hist = (get('ets26.hist') || []).filter(function (h) { return h.test === T; });
     var resume = Object.keys(MODES).filter(function (m) { var s = get('ets26.t' + T + '.' + m); return s && !s.done && s.ans && Object.keys(s.ans).length; });
-    var h = '<div class="start"><h2>' + NAME + (SU && D.title ? '<small style="display:block;font-size:16px;font-weight:500">' + esc(D.title) + '</small>' : '') + '</h2><p class="lead">' + (SU ? 'Bài tập trong sách Starter TOEIC: ngữ pháp kiểu Part 5, điền đoạn văn Part 6 và đọc hiểu Part 7 · ' + ORDER.length + ' câu, không giới hạn giờ.' : NOLC ? 'Reading 100 câu (75 phút). Listening của đề này <b>chưa có audio</b> nên tạm chỉ luyện Reading.' : NORC ? 'Đề chỉ có phần Listening · ' + ORDER.length + ' câu (Part 1–4).' : '200 câu · Listening 100 câu (~46 phút) · Reading 100 câu (75 phút).') + ' Chọn cách làm bài:</p>';
+    var h = '<div class="start"><h2>' + NAME + (SU && D.title ? '<small style="display:block;font-size:16px;font-weight:500">' + esc(D.title) + '</small>' : '') + '</h2><p class="lead">' + (SU ? 'Bài tập trong sách Starter TOEIC: ngữ pháp kiểu Part 5, điền đoạn văn Part 6 và đọc hiểu Part 7 · ' + ORDER.length + ' câu, không giới hạn giờ.' : NOLC ? (T > 300 ? 'Đề chỉ có phần Reading · ' + ORDER.length + ' câu (' + (D.rc.p7.length ? 'Part 5–7' : 'Part 5–6') + ').' : 'Reading 100 câu (75 phút). Listening của đề này <b>chưa có audio</b> nên tạm chỉ luyện Reading.') : NORC ? 'Đề chỉ có phần Listening · ' + ORDER.length + ' câu (Part 1–4).' : '200 câu · Listening 100 câu (~46 phút) · Reading 100 câu (75 phút).') + ' Chọn cách làm bài:</p>' + (D.note ? '<div class="resume" style="background:#fff6dd;border-color:#f0d996;display:block">⚠ ' + esc(D.note) + '</div>' : '');
     if (resume.length) h += '<div class="resume">' + window.MICON('play') + ' Bạn đang làm dở: ' + resume.map(function (m) { var n = Object.keys(get('ets26.t' + T + '.' + m).ans).length; return '<a href="?t=' + T + '&m=' + m + '"><b>' + MODES[m].name + '</b> (' + n + ' câu đã chọn)</a>'; }).join(' · ') + '</div>';
     if (SU) h += '<div class="modes"><button class="mode" data-m="rc"><span class="mico">' + window.MICON('book') + '</span><b>Làm cả unit</b><span>Part 5–7 · ' + ORDER.length + ' câu · nộp xong xem đáp án và giải thích</span></button></div>' +
       '<div class="box"><h3>Luyện từng Part</h3><p class="hint" style="margin:0">Không giới hạn giờ.</p><div class="parts">';
-    else if (NOLC) h += '<div class="modes"><button class="mode" data-m="rc"><span class="mico">' + window.MICON('book') + '</span><b>Chỉ Reading</b><span>Part 5–7 · 100 câu · đếm ngược 75 phút</span></button>' +
+    else if (NOLC) h += '<div class="modes"><button class="mode" data-m="rc"><span class="mico">' + window.MICON('book') + '</span><b>Chỉ Reading</b><span>' + (D.rc.p7.length ? 'Part 5–7' : 'Part 5–6') + ' · ' + ORDER.length + ' câu · đếm ngược 75 phút</span></button>' +
       '<button class="mode" disabled style="opacity:.55;cursor:not-allowed"><span class="mico">' + window.MICON('headphones') + '</span><b>Listening</b><span>Chưa có audio – thầy sẽ bổ sung sau</span></button></div>' +
       '<div class="box"><h3>Luyện từng Part</h3><p class="hint" style="margin:0">Không giới hạn giờ.</p><div class="parts">';
     else if (NORC) h += '<div class="modes"><button class="mode" data-m="lc"><span class="mico">' + window.MICON('headphones') + '</span><b>Thi thử Listening</b><span>Part 1–4 · ' + ORDER.length + ' câu · audio phát liền một mạch</span></button></div>' +
@@ -271,7 +271,8 @@
     return a === q.ans ? '<span class="mark ok">✓ Đúng</span>' : '<span class="mark bad">✗ Sai · đáp án ' + q.ans + '</span>';
   }
   function qcls(q) { return 'q' + (ST.done && ST.ans[q.n] === q.ans ? ' isok' : ''); }
-  function audioTag(a) { return a ? '<audio class="ia" controls preload="none" src="' + XB + 'audio/t' + T + '/' + a + '"></audio>' : ''; }
+  function audioTag(a) { return a ? '<audio class="ia" controls preload="none"' + MXA('src', XB + 'audio/t' + T + '/' + a) + '></audio>' : ''; }
+  function MXA(tag, u) { return window.MX && window.MX.on ? ' data-x="' + u + '"' : ' ' + tag + '="' + u + '"'; }
   function practiceAudio() { return ST.done || !M.exam; }
   function scriptHTML(sc) {
     return '<div class="script">' + sc.map(function (t) { return '<p>' + (t[0] ? '<span class="sp">' + esc(t[0]) + ':</span>' : '') + esc(t[1]) + (t[2] ? '<span class="v">' + esc(t[2]) + '</span>' : '') + '</p>'; }).join('') + '</div>';
@@ -293,7 +294,7 @@
       if (!shown(q)) return;
       h += '<div class="card ' + qcls(q) + '" id="q' + q.n + '" data-a="' + esc(q.a) + '"><div class="qt"><span class="qn">' + q.n + '.</span>' + mark(q) + '</div>' +
         (practiceAudio() ? '<div style="margin-left:42px">' + audioTag(q.a) + '</div>' : '') +
-        '<img class="photo" src="' + XB + 'img/t' + T + '/' + q.img + '" alt="Tranh câu ' + q.n + '" loading="lazy">' + optsHTML(q, 4, ST.done) + xpHTML(q) + '</div>';
+        '<img class="photo"' + MXA('src', XB + 'img/t' + T + '/' + q.img) + ' alt="Tranh câu ' + q.n + '" loading="lazy">' + optsHTML(q, 4, ST.done) + xpHTML(q) + '</div>';
     });
     if (p === 2) {
       h += '<div class="card">';
@@ -308,7 +309,7 @@
       if (!setShown(s)) return;
       var allok = ST.done && s.qs.filter(shown).every(function (q) { return ST.ans[q.n] === q.ans; });
       h += '<div class="card' + (allok ? ' allok' : '') + '" id="s' + s.ns[0] + '" data-a="' + esc(s.a) + '"><p class="ghead">Questions ' + s.ns[0] + '–' + s.ns[1] + (p === 3 ? ' refer to the following conversation.' : ' refer to the following talk.') + '</p>' +
-        (practiceAudio() ? audioTag(s.a) : '') + (s.img ? '<img class="graphic" src="' + XB + 'img/t' + T + '/' + s.img + '" alt="Hình minh hoạ (graphic)">' : '');
+        (practiceAudio() ? audioTag(s.a) : '') + (s.img ? '<img class="graphic"' + MXA('src', XB + 'img/t' + T + '/' + s.img) + ' alt="Hình minh hoạ (graphic)">' : '');
       s.qs.forEach(function (q) { if (!shown(q)) return; h += '<div class="' + qcls(q) + '" id="q' + q.n + '"><div class="qt"><span class="qn">' + q.n + '.</span><span class="qtext">' + esc(q.q) + mark(q) + '</span></div>' + optsHTML(q, 4, true) + xpHTML(q) + '</div>'; });
       if (ST.done && s.script && s.script.length) h += '<details class="more g"' + (s.a ? ' data-sub="' + XB + 'audio/t' + T + '/' + esc(s.a) + '"' : '') + '><summary>📜 Lời thoại + dịch</summary><div class="in">' + scriptHTML(s.script) + '</div></details>';
       h += '</div>';
@@ -397,6 +398,7 @@
     D.lc.p4.forEach(function (s) { PL.list.push({ a: s.a, p: 4, id: 's' + s.ns[0], label: 'Part 4 · Câu ' + s.ns[0] + '–' + s.ns[1] }); });
     var au = PL.au = new Audio(); au.preload = 'auto';
     PL.i = ST.pl ? ST.pl.i : 0;
+    if (window.MX && window.MX.on) [0, 1].forEach(function (k) { var x = PL.list[PL.i + k]; if (x) window.MX.url(XB + 'audio/t' + T + '/' + x.a).catch(function () {}); });
     $('#player').hidden = false;
     var go = $('#plGo');
     if (PL.i >= PL.list.length) return endAudio();
@@ -413,6 +415,11 @@
     var it = PL.list[PL.i]; if (!it) return;
     PL.started = true;
     var src = XB + 'audio/t' + T + '/' + it.a;
+    if (window.MX && window.MX.on) { // audio mã hoá: giải mã trước (đã tải sẵn thì phát ngay trong lượt bấm)
+      var bu = window.MX.get(src); [1, 2].forEach(function (k) { var nx = PL.list[PL.i + k]; if (nx) window.MX.url(XB + 'audio/t' + T + '/' + nx.a).catch(function () {}); });
+      if (!bu) { $('#plNow').textContent = '⏳ Đang tải ' + it.label + '…'; window.MX.url(src).then(function () { playCur(t); }, function () { stalled('Audio bị lỗi tải.'); }); return; }
+      src = bu;
+    }
     if (PL.au.getAttribute('src') !== src) PL.au.setAttribute('src', src);
     try { if (t) PL.au.currentTime = t; } catch (e) {}
     $('#plNow').textContent = '🔊 ' + it.label;

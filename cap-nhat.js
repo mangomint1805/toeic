@@ -1,6 +1,16 @@
 /* Có gì mới trên web TOEIC — mới nhất ở trên cùng. Thêm mục mới vào ĐẦU danh sách; id là ngày (YYYY-MM-DD), cùng ngày thì thêm hậu tố (2026-10-21b). */
 window.MT_UPDATES = [
   {
+    id: '2026-12-22f', date: '22/12/2026',
+    title: 'Thêm 73 đề luyện từ sách Economy, Big Step, Tomato 📚',
+    items: [
+      "Economy 1 và 4 (mỗi bộ 10 đề, mỗi đề 200 câu), Big Step 3 (4 đề, 200 câu), Economy 2 và 5 (19 đề, chỉ có phần Nghe), Tomato Compact (15 đề Nghe, 15 đề Đọc).",
+      "Đây là đề format cũ (trước 2016): Part 1 có 10 câu, Part 2 có 30 câu, chưa có câu hỏi kèm biểu đồ hay câu hỏi ý định người nói. Nên dùng để luyện kỹ năng; điểm quy đổi chỉ để tham khảo.",
+      "Câu nào cũng có dịch và giải thích tiếng Việt, phần Nghe có lời thoại. Vài đề thiếu trang trong sách nên bớt vài câu, có ghi chú ở đầu đề.",
+      "Đăng nhập Google để làm, giống các đề YBM và TOEIC 1000. Danh sách đề ở cuối trang chủ."
+    ]
+  },
+  {
     id: '2026-12-22e', date: '22/12/2026',
     title: 'Trang mới: Luyện Part 5 📝',
     items: [

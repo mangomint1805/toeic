@@ -84,6 +84,7 @@
   function mount(det) {
     if (det._sub) return; det._sub = 1;
     var url = det.getAttribute('data-sub'), box = det.querySelector('.script'); if (!url || !box) return;
+    if (window.MX && window.MX.on && !/^blob:/.test(url)) { det._sub = 0; window.MX.url(url).then(function (b) { det.setAttribute('data-sub', b); mount(det); }, function () {}); return; }
     var ps = [].slice.call(box.querySelectorAll('p')); if (!ps.length) return;
     ps.forEach(function (p) {
       var en = ''; [].forEach.call(p.childNodes, function (n) { if (n.nodeType === 3) en += n.nodeValue; }); en = en.trim();

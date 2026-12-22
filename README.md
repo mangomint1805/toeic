@@ -1,6 +1,6 @@
 # ETS 2026 · Luyện đề TOEIC
 
-Trang luyện đề TOEIC Listening & Reading tự chấm cho học viên: 10 đề ETS 2026 và 10 đề ETS 2024 (mỗi đề 200 câu), cùng 10 đề TOEIC 1000 Listening/Reading (`t=21`–`30`, đủ 200 câu; audio và hình Listening của Test 1–6 nằm ở repo `toeic-2`). Bộ Hackers TOEIC Listening (`t=261`–`263`: Diagnostic 50 câu, Actual Test 1–2 mỗi đề 100 câu, format cũ P1 10 · P2 30 · P3 30 · P4 30) chỉ có Listening (`rc` rỗng → trang tự ẩn Reading), nội dung trong Firestore, audio/hình ở `toeic-2`.
+Trang luyện đề TOEIC Listening & Reading tự chấm cho học viên: 10 đề ETS 2026 và 10 đề ETS 2024 (mỗi đề 200 câu), cùng 10 đề TOEIC 1000 Listening/Reading (`t=21`–`30`, đủ 200 câu; audio và hình Listening của Test 1–6 nằm ở repo `toeic-2`). Bộ Hackers TOEIC Listening (`t=261`–`263`: Diagnostic 50 câu, Actual Test 1–2 mỗi đề 100 câu, format cũ P1 10 · P2 30 · P3 30 · P4 30) chỉ có Listening (`rc` rỗng → trang tự ẩn Reading), nội dung trong Firestore, audio/hình ở `toeic-2`. 73 đề format cũ từ sách Economy 1/2/4/5, Big Step 3, Tomato Compact (`t=301`–`395`, danh sách và tên trong khối *SÁCH BỔ SUNG* của `config.js`, tạo bằng `gen_web.py`) cũng ở Firestore; audio/hình của chúng ở `toeic-2` dạng mã hoá, khoá ở `data.mk` của đề, `assets/mx.js` giải mã trong trình duyệt.
 
 **Link cho học viên:** https://mangomint1805.github.io/toeic/
 
