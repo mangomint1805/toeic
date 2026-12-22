@@ -1,6 +1,14 @@
 /* Có gì mới trên web TOEIC — mới nhất ở trên cùng. Thêm mục mới vào ĐẦU danh sách; id là ngày (YYYY-MM-DD), cùng ngày thì thêm hậu tố (2026-10-21b). */
 window.MT_UPDATES = [
   {
+    id: '2026-12-22g', date: '22/12/2026',
+    title: 'Trang chủ gọn hơn: chọn bộ đề bằng nút 🗂️',
+    items: [
+      "Mục Đề thi thử giờ có hàng nút để chọn bộ đề (ETS 2026, ETS 2024, YBM, Economy, Tomato…). Mỗi lần chỉ hiện một bộ, khỏi phải cuộn qua hơn 130 đề.",
+      "Nút chia nhóm Format mới, Format cũ và Bài tập theo sách. Web nhớ bộ bạn chọn lần trước."
+    ]
+  },
+  {
     id: '2026-12-22f', date: '22/12/2026',
     title: 'Thêm 73 đề luyện từ sách Economy, Big Step, Tomato 📚',
     items: [

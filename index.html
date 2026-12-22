@@ -56,6 +56,15 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Ple
 .sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:34px 0 12px}
 .sec h2{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:26px;margin:0}
 .sec span{color:var(--dim);font-size:14px}
+.shelf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 6px}
+.shelf .lab{flex-basis:100%;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+.shelf button{font:inherit;font-size:14px;line-height:1.2;padding:8px 13px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;min-height:38px}
+.shelf button small{color:var(--dim);font-size:12px;margin-left:4px}
+.shelf button:hover{border-color:var(--brand)}
+.shelf button[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.shelf button[aria-selected=true] small{color:#f6e6c8}
+.bkg>.sec{margin-top:18px}
+@media (max-width:520px){.shelf{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding:0 16px 6px 0;scrollbar-width:none}.shelf::-webkit-scrollbar{display:none}.shelf .lab{flex-basis:auto;white-space:nowrap;margin:0 0 0 4px}.shelf button{white-space:nowrap;flex:none}}
 .folded{display:none!important}
 .fold-b{display:inline-flex;align-items:center;min-height:44px;margin:-2px 0 6px;font:inherit;font-weight:700;font-size:14.5px;color:var(--brand-ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
 .fold-b:hover{border-color:var(--brand)}
@@ -123,7 +132,7 @@ html[data-theme=dark] .try-o button.ok{background:#173524}html[data-theme=dark] 
     <div class="hello">
       <p class="kicker"><span data-ic="target"></span>TOEIC Listening &amp; Reading</p>
       <h1 id="hi">Luyện đề TOEIC <em>ETS 2026</em></h1>
-      <p>20 đề thi thử đủ 200 câu (ETS 2026 và ETS 2024). Chấm điểm và quy đổi thang 990 ngay khi nộp, kèm lời thoại, dịch và giải thích tiếng Việt từng câu.</p>
+      <p>Hơn 130 đề thi thử từ ETS 2026, ETS 2024, YBM, TOEIC 1000, Economy, Big Step, Tomato. Chấm điểm và quy đổi thang 990 ngay khi nộp, kèm lời thoại, dịch và giải thích tiếng Việt từng câu.</p>
       <div class="cta"><a class="btn" href="mini.html"><span data-ic="flame"></span>Đề mini hôm nay</a><a class="btn alt" href="#de-thi"><span data-ic="test"></span>Chọn đề thi thử</a></div>
     </div>
     <div class="panel">
@@ -138,31 +147,33 @@ html[data-theme=dark] .try-o button.ok{background:#173524}html[data-theme=dark] 
 
   <a class="nenbar" href="nen.html"><span class="ico" data-ic="layers"></span><span><b>Mới học TOEIC? Bắt đầu với Kiến thức nền</b><small id="nenSub">Ngữ pháp Part 5–6, mẹo nghe từng Part, từ vựng theo chủ đề. Giải thích tiếng Việt, có bài tập nhỏ.</small></span><span class="go" data-ic="arrow"></span></a>
 
-  <div class="sec" id="de-thi"><h2>ETS 2026 · 10 đề thi thử</h2><span>Mỗi đề: Listening 100 câu · Reading 100 câu</span></div>
+  <div class="sec" id="de-thi"><h2>Đề thi thử</h2><span>Chọn bộ đề bên dưới</span></div>
+  <div class="shelf" id="shelf" role="tablist" aria-label="Chọn bộ đề"></div>
+  <div class="sec bk" id="de-thi-26" data-s="ETS 2026"><h2>ETS 2026 · 10 đề thi thử</h2><span>Mỗi đề: Listening 100 câu · Reading 100 câu</span></div>
   <ul class="tests" id="tests"></ul>
-  <div class="sec" id="de-thi-24"><h2>ETS 2024 · 10 đề thi thử</h2><span>Bộ đề cũ hơn — thêm 2000 câu để luyện</span></div>
+  <div class="sec bk" id="de-thi-24" data-s="ETS 2024"><h2>ETS 2024 · 10 đề thi thử</h2><span>Bộ đề cũ hơn — thêm 2000 câu để luyện</span></div>
   <ul class="tests" id="tests24"></ul>
-  <div class="sec" id="de-thi-xc"><h2>TOEIC 1000 Listening/Reading · 10 đề</h2><span>Mỗi đề 200 câu · Listening + Reading · cần đăng nhập Google</span></div>
+  <div class="sec bk" id="de-thi-xc" data-s="TOEIC 1000"><h2>TOEIC 1000 Listening/Reading · 10 đề</h2><span>Mỗi đề 200 câu · Listening + Reading · cần đăng nhập Google</span></div>
   <p class="gate-note" data-gate-note hidden style="margin:-4px 0 10px;padding:10px 14px;border-radius:12px;background:#fdf1dc;border:1px solid #f0c98a;color:#5c3d00;font-weight:600">🔒 Đăng nhập bằng Google để xem đề (bấm nút Đăng nhập góc trên)</p>
   <ul class="tests" id="testsXC"></ul>
-  <div class="sec" id="de-thi-ybm1"><h2>YBM Vol 1 · 10 đề</h2><span>Mỗi đề 200 câu · Listening + Reading · cần đăng nhập Google</span></div>
+  <div class="sec bk" id="de-thi-ybm1" data-s="YBM Vol 1"><h2>YBM Vol 1 · 10 đề</h2><span>Mỗi đề 200 câu · Listening + Reading · cần đăng nhập Google</span></div>
   <p class="gate-note" data-gate-note hidden style="margin:-4px 0 10px;padding:10px 14px;border-radius:12px;background:#fdf1dc;border:1px solid #f0c98a;color:#5c3d00;font-weight:600">🔒 Đăng nhập bằng Google để xem đề (bấm nút Đăng nhập góc trên)</p>
   <ul class="tests" id="testsY1"></ul>
-  <div class="sec" id="de-thi-ybm2"><h2>YBM Vol 2 · 10 đề</h2><span>Mỗi đề 200 câu · Listening + Reading · cần đăng nhập Google</span></div>
+  <div class="sec bk" id="de-thi-ybm2" data-s="YBM Vol 2"><h2>YBM Vol 2 · 10 đề</h2><span>Mỗi đề 200 câu · Listening + Reading · cần đăng nhập Google</span></div>
   <p class="gate-note" data-gate-note hidden style="margin:-4px 0 10px;padding:10px 14px;border-radius:12px;background:#fdf1dc;border:1px solid #f0c98a;color:#5c3d00;font-weight:600">🔒 Đăng nhập bằng Google để xem đề (bấm nút Đăng nhập góc trên)</p>
   <ul class="tests" id="testsY2"></ul>
-  <div class="sec" id="de-thi-ybm3"><h2>YBM Vol 3 · 10 đề</h2><span>Mỗi đề 200 câu · Listening + Reading · cần đăng nhập Google</span></div>
+  <div class="sec bk" id="de-thi-ybm3" data-s="YBM Vol 3"><h2>YBM Vol 3 · 10 đề</h2><span>Mỗi đề 200 câu · Listening + Reading · cần đăng nhập Google</span></div>
   <p class="gate-note" data-gate-note hidden style="margin:-4px 0 10px;padding:10px 14px;border-radius:12px;background:#fdf1dc;border:1px solid #f0c98a;color:#5c3d00;font-weight:600">🔒 Đăng nhập bằng Google để xem đề (bấm nút Đăng nhập góc trên)</p>
   <ul class="tests" id="testsY3"></ul>
 
-  <div class="sec" id="de-thi-em"><h2>Exam Master · lớp TOEIC A</h2><span>2 đề luyện trên lớp (buổi 22, 23) · 200 câu · cần đăng nhập Google</span></div>
+  <div class="sec bk" id="de-thi-em" data-s="Exam Master" data-g="an"><h2>Exam Master · lớp TOEIC A</h2><span>2 đề luyện trên lớp (buổi 22, 23) · 200 câu · cần đăng nhập Google</span></div>
   <p class="gate-note" data-gate-note hidden style="margin:-4px 0 10px;padding:10px 14px;border-radius:12px;background:#fdf1dc;border:1px solid #f0c98a;color:#5c3d00;font-weight:600">🔒 Đăng nhập bằng Google để xem đề (bấm nút Đăng nhập góc trên)</p>
   <ul class="tests" id="testsEM"></ul>
-  <div class="sec" id="de-thi-hk"><h2>Hackers TOEIC Listening · 3 đề</h2><span>Diagnostic Test (50 câu) + Actual Test 1, 2 (100 câu) · chỉ phần Nghe · cần đăng nhập Google</span></div>
+  <div class="sec bk" id="de-thi-hk" data-s="Hackers" data-g="cu"><h2>Hackers TOEIC Listening · 3 đề</h2><span>Diagnostic Test (50 câu) + Actual Test 1, 2 (100 câu) · chỉ phần Nghe · cần đăng nhập Google</span></div>
   <p class="gate-note" data-gate-note hidden style="margin:-4px 0 10px;padding:10px 14px;border-radius:12px;background:#fdf1dc;border:1px solid #f0c98a;color:#5c3d00;font-weight:600">🔒 Đăng nhập bằng Google để xem đề (bấm nút Đăng nhập góc trên)</p>
   <ul class="tests" id="testsHK"></ul>
   <div id="moreBooks"></div>
-  <div class="sec" id="starter"><h2>Starter TOEIC · bài tập theo sách</h2><span>12 unit · ngữ pháp Part 5, điền đoạn văn Part 6, đọc hiểu Part 7 · cần đăng nhập Google</span></div>
+  <div class="sec bk" id="starter" data-s="Starter" data-g="bt"><h2>Starter TOEIC · bài tập theo sách</h2><span>12 unit · ngữ pháp Part 5, điền đoạn văn Part 6, đọc hiểu Part 7 · cần đăng nhập Google</span></div>
   <p class="gate-note" data-gate-note hidden style="margin:-4px 0 10px;padding:10px 14px;border-radius:12px;background:#fdf1dc;border:1px solid #f0c98a;color:#5c3d00;font-weight:600">🔒 Đăng nhập bằng Google để xem đề (bấm nút Đăng nhập góc trên)</p>
   <ul class="tests" id="testsST"></ul>
   <div class="try1" id="try1"></div>
@@ -266,9 +277,10 @@ html[data-theme=dark] .try-o button.ok{background:#173524}html[data-theme=dark] 
   document.getElementById('tests').innerHTML=h; document.getElementById('tests24').innerHTML=h24; document.getElementById('testsXC').innerHTML=hxc; [1,2,3].forEach(function(v){ document.getElementById('testsY'+v).innerHTML=hy[v]; }); var em=document.getElementById('testsEM'); if(em) em.innerHTML=hem; var hk=document.getElementById('testsHK'); if(hk) hk.innerHTML=hhk;
   // sách bổ sung (config.js: MT_BOOKS, MT_INFO): đề format cũ, audio/hình mã hoá, cần đăng nhập
   if(window.MT_BOOKS&&document.getElementById('moreBooks')){
+    var SHORT={eco1:'Economy 1',eco2:'Economy 2',eco4:'Economy 4',eco5:'Economy 5',bigstep3:'Big Step 3','tomato-lc':'Tomato Nghe','tomato-rc':'Tomato Đọc'};
     var GN='<p class="gate-note" data-gate-note hidden style="margin:-4px 0 10px;padding:10px 14px;border-radius:12px;background:#fdf1dc;border:1px solid #f0c98a;color:#5c3d00;font-weight:600">🔒 Đăng nhập bằng Google để xem đề (bấm nút Đăng nhập góc trên)</p>', mb='';
     MT_BOOKS.forEach(function(B){
-      mb+='<div class="sec" id="de-'+B.id+'"><h2>'+esc(B.title)+'</h2><span>'+esc(B.sub)+'</span></div>'+GN+'<ul class="tests">';
+      mb+='<div class="sec bk" id="de-'+B.id+'" data-g="cu" data-s="'+esc(SHORT[B.id]||B.title.split(' · ')[0])+'"><h2>'+esc(B.title)+'</h2><span>'+esc(B.sub)+'</span></div>'+GN+'<ul class="tests">';
       B.ts.forEach(function(k,i){
         var inf=MT_INFO[k]||['Test '+k,'',''], mine=hist.filter(function(r){ return r.test===k; });
         var full=mine.filter(function(r){ return r.lcS&&r.rcS; }).map(function(r){ return r.lcS+r.rcS; }).sort(function(a,b){ return b-a; })[0];
@@ -282,6 +294,44 @@ html[data-theme=dark] .try-o button.ok{background:#173524}html[data-theme=dark] 
     document.getElementById('moreBooks').innerHTML=mb;
     if(window.MGATEHOME) try{ MGATEHOME(); }catch(e){}
   }
+  // kệ sách: mỗi lần chỉ hiện một bộ đề, chọn bằng nút ở trên
+  (function(){
+    var shelf=document.getElementById('shelf'); if(!shelf) return;
+    var secs=[].slice.call(document.querySelectorAll('.sec.bk')), G={}, order=[];
+    secs.forEach(function(sec){
+      var g=document.createElement('div'); g.className='bkg'; g.id='g-'+sec.id; g.setAttribute('role','tabpanel');
+      var n=sec.nextElementSibling, list=[sec];
+      while(n && !n.classList.contains('sec') && n.tagName!=='SCRIPT' && n.id!=='moreBooks' && n.id!=='try1'){ list.push(n); n=n.nextElementSibling; }
+      sec.parentNode.insertBefore(g,sec); list.forEach(function(x){ g.appendChild(x); });
+      var ul=g.querySelector('ul.tests'), cnt=ul?ul.children.length:0;
+      G[sec.id]=g; order.push({id:sec.id,s:sec.getAttribute('data-s')||sec.id,g:sec.getAttribute('data-g')||'moi',n:cnt});
+    });
+    var LAB={moi:'Format mới (từ 2016)',lop:'Lớp TOEIC A',cu:'Format cũ · để luyện kỹ năng',bt:'Bài tập theo sách'}, last='', h='';
+    // nhóm 'an' (Exam Master): không có nút, chỉ mở khi vào bằng link #de-thi-em
+    ['moi','lop','cu','bt'].forEach(function(k){
+      order.filter(function(o){ return o.g===k; }).forEach(function(o,i){
+        if(!i) h+='<span class="lab">'+LAB[k]+'</span>';
+        h+='<button type="button" role="tab" data-id="'+o.id+'" aria-controls="g-'+o.id+'">'+esc(o.s)+(o.n?'<small>'+o.n+'</small>':'')+'</button>';
+      });
+    });
+    shelf.innerHTML=h;
+    function pick(id,save){
+      if(!G[id]) id='de-thi-26';
+      Object.keys(G).forEach(function(k){ G[k].hidden=k!==id; });
+      [].forEach.call(shelf.querySelectorAll('button'),function(b){ var on=b.getAttribute('data-id')===id; b.setAttribute('aria-selected',on?'true':'false'); b.tabIndex=on?0:-1; if(on&&save) try{ b.scrollIntoView({block:'nearest',inline:'nearest'}); }catch(e){} });
+      if(save) try{ localStorage.setItem('mt.shelf',id); }catch(e){}
+    }
+    shelf.addEventListener('click',function(e){ var b=e.target.closest('button[data-id]'); if(b) pick(b.getAttribute('data-id'),1); });
+    shelf.addEventListener('keydown',function(e){
+      if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
+      var bs=[].slice.call(shelf.querySelectorAll('button')), i=bs.indexOf(document.activeElement); if(i<0) return;
+      var nb=bs[(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length]; nb.focus(); pick(nb.getAttribute('data-id'),1); e.preventDefault();
+    });
+    function fromHash(){ var id=(location.hash||'').slice(1); if(G[id]){ pick(id,1); return true; } return false; }
+    var saved=''; try{ saved=localStorage.getItem('mt.shelf')||''; }catch(e){}
+    if(!fromHash()) pick(saved||'de-thi-26');
+    window.addEventListener('hashchange',fromHash);
+  })();
   // kế hoạch + huy hiệu
   if(window.MPLAN) MPLAN(document.getElementById('plan'));
   if(window.MBADGEHTML){ document.getElementById('badges').innerHTML=MBADGEHTML(); var bb=MBADGES(); document.getElementById('bdgN').textContent='Đã mở '+bb.filter(function(x){return x.at;}).length+'/'+bb.length; }
