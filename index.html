@@ -132,7 +132,7 @@ html[data-theme=dark] .try-o button.ok{background:#173524}html[data-theme=dark] 
     <div class="hello">
       <p class="kicker"><span data-ic="target"></span>TOEIC Listening &amp; Reading</p>
       <h1 id="hi">Luyện đề TOEIC <em>ETS 2026</em></h1>
-      <p>Hơn 140 đề thi thử từ ETS 2026, ETS 2024, ETS 2023, YBM, TOEIC 1000, Economy, Big Step, Tomato. Chấm điểm và quy đổi thang 990 ngay khi nộp, kèm lời thoại, dịch và giải thích tiếng Việt từng câu.</p>
+      <p>Hơn 180 đề thi thử từ ETS 2027, ETS 2026, ETS 2024, ETS 2023, YBM, TOEIC 1000, Sinagong, Sparta, Economy, Big Step, Tomato. Chấm điểm và quy đổi thang 990 ngay khi nộp, kèm lời thoại, dịch và giải thích tiếng Việt từng câu.</p>
       <div class="cta"><a class="btn" href="mini.html"><span data-ic="flame"></span>Đề mini hôm nay</a><a class="btn alt" href="#de-thi"><span data-ic="test"></span>Chọn đề thi thử</a></div>
     </div>
     <div class="panel">
@@ -277,7 +277,7 @@ html[data-theme=dark] .try-o button.ok{background:#173524}html[data-theme=dark] 
   document.getElementById('tests').innerHTML=h; document.getElementById('tests24').innerHTML=h24; document.getElementById('testsXC').innerHTML=hxc; [1,2,3].forEach(function(v){ document.getElementById('testsY'+v).innerHTML=hy[v]; }); var em=document.getElementById('testsEM'); if(em) em.innerHTML=hem; var hk=document.getElementById('testsHK'); if(hk) hk.innerHTML=hhk;
   // sách bổ sung (config.js: MT_BOOKS, MT_INFO): đề format cũ, audio/hình mã hoá, cần đăng nhập
   if(window.MT_BOOKS&&document.getElementById('moreBooks')){
-    var SHORT={ets2023:'ETS 2023',eco1:'Economy 1',eco2:'Economy 2',eco4:'Economy 4',eco5:'Economy 5',bigstep3:'Big Step 3','tomato-lc':'Tomato Nghe','tomato-rc':'Tomato Đọc'};
+    var SHORT={ets2027:'ETS 2027',ets2023:'ETS 2023',sparta:'Sparta',sinagong:'Sinagong 850',tomato1000:'Tomato 1000',eco1:'Economy 1',eco2:'Economy 2',eco4:'Economy 4',eco5:'Economy 5',bigstep3:'Big Step 3','tomato-lc':'Tomato Nghe','tomato-rc':'Tomato Đọc'};
     var GN='<p class="gate-note" data-gate-note hidden style="margin:-4px 0 10px;padding:10px 14px;border-radius:12px;background:#fdf1dc;border:1px solid #f0c98a;color:#5c3d00;font-weight:600">🔒 Đăng nhập bằng Google để xem đề (bấm nút Đăng nhập góc trên)</p>', mb='';
     MT_BOOKS.forEach(function(B){
       mb+='<div class="sec bk" id="de-'+B.id+'" data-g="'+(B.fmt==='new'?'moi':'cu')+'" data-s="'+esc(SHORT[B.id]||B.title.split(' · ')[0])+'"><h2>'+esc(B.title)+'</h2><span>'+esc(B.sub)+'</span></div>'+GN+'<ul class="tests">';
@@ -309,7 +309,7 @@ html[data-theme=dark] .try-o button.ok{background:#173524}html[data-theme=dark] 
     var LAB={moi:'Format mới (từ 2016)',lop:'Lớp TOEIC A',cu:'Format cũ · để luyện kỹ năng',bt:'Bài tập theo sách'}, last='', h='';
     // nhóm 'an' (Exam Master): không có nút, chỉ mở khi vào bằng link #de-thi-em
     ['moi','lop','cu','bt'].forEach(function(k){
-      var RK={'de-thi-26':1,'de-thi-24':2,'de-ets2023':3};
+      var RK={'de-ets2027':0.5,'de-thi-26':1,'de-thi-24':2,'de-ets2023':3,'de-sparta':4,'de-sinagong':5,'de-tomato1000':6};
       order.filter(function(o){ return o.g===k; }).map(function(o,i){ return [RK[o.id]||9,i,o]; }).sort(function(a,b){ return a[0]-b[0]||a[1]-b[1]; }).map(function(x){ return x[2]; }).forEach(function(o,i){
         if(!i) h+='<span class="lab">'+LAB[k]+'</span>';
         h+='<button type="button" role="tab" data-id="'+o.id+'" aria-controls="g-'+o.id+'">'+esc(o.s)+(o.n?'<small>'+o.n+'</small>':'')+'</button>';

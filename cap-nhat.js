@@ -1,6 +1,15 @@
 /* Có gì mới trên web TOEIC — mới nhất ở trên cùng. Thêm mục mới vào ĐẦU danh sách; id là ngày (YYYY-MM-DD), cùng ngày thì thêm hậu tố (2026-10-21b). */
 window.MT_UPDATES = [
   {
+    id: '2026-12-23b', date: '23/12/2026',
+    title: 'Thêm 40 đề mới: ETS 2027, Sinagong 850, Tomato 1000, Sparta 🔥',
+    items: [
+      "40 đề thi thử format mới, mỗi đề đủ 200 câu (Listening 100, Reading 100), mỗi bộ 10 đề: ETS 2027, Sinagong TOEIC 850, Tomato TOEIC 1000, Sparta TOEIC.",
+      "Có lời thoại, dịch và giải thích tiếng Việt từng câu, giống các bộ trước.",
+      "Đăng nhập Google để làm. Trên trang chủ bấm nút tên bộ đề trong nhóm Format mới."
+    ]
+  },
+  {
     id: '2026-12-23', date: '23/12/2026',
     title: 'Thêm 10 đề ETS 2023 🆕',
     items: [
